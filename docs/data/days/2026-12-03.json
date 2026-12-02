@@ -1,52 +1,55 @@
 {
  "date": "2026-12-03",
- "generated_at": "2026-12-03T07:02+09:00",
+ "generated_at": "2026-12-03T07:42+09:00",
  "window": {
   "from": "2026-12-02T09:10+09:00",
-  "to": "2026-12-03T07:02+09:00"
+  "to": "2026-12-03T07:42+09:00"
  },
  "cap": 30,
  "stats": {
-  "raw": 4615,
-  "rule_dropped": 34,
-  "snippet_dropped": 661,
-  "collect_sec": 398,
-  "unique": 1937,
-  "new": 1131,
-  "clusters": 1130,
-  "triage_candidates": 373,
+  "raw": 4668,
+  "rule_dropped": 33,
+  "snippet_dropped": 665,
+  "collect_sec": 201,
+  "unique": 1968,
+  "new": 807,
+  "clusters": 798,
+  "triage_candidates": 354,
   "own_protected": 0,
-  "triage_sec": 50,
+  "triage_sec": 75,
+  "priority_review": 1,
   "overflow_review": 30,
   "own_rescued": 0,
   "watch_rescued": 0,
   "own_promoted": 0,
-  "summary_fixed": 30,
-  "summary_trimmed": 10,
-  "unsupported_removed": 11,
-  "summary_thin_dropped": 0,
-  "ai_sec": 310,
-  "repeat_suspects": 6,
+  "summary_fixed": 19,
+  "summary_trimmed": 11,
+  "unsupported_removed": 5,
+  "summary_thin_dropped": 1,
+  "ai_sec": 440,
+  "repeat_suspects": 0,
   "repeat_dropped": 0,
   "same_day_dropped": 0,
   "kept": 30
  },
  "ai": {
   "calls": 48,
-  "ok": 44,
+  "ok": 40,
   "parse_fail": 0,
   "rate_wait": 0,
-  "quota_day": 3,
+  "quota_day": 1,
   "errors": [
+   "503 서버 오류",
    "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
-   "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
-   "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+   "503 서버 오류",
+   "503 서버 오류",
+   "연결 오류: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read ti",
+   "503 서버 오류",
+   "503 서버 오류",
    "503 서버 오류"
   ],
-  "seconds": 179,
+  "seconds": 270,
   "exhausted": [
-   "gemini-flash-latest",
-   "gemini-flash-latest",
    "gemini-flash-latest"
   ]
  },
@@ -2955,6 +2958,1140 @@
    "url": "https://www.etnews.com/20261202000464",
    "press": "전자신문",
    "pub_date": "2026-12-02T17:01:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "리센느, 20시간 만에 357만 조회수…'국민 단톡방'으로 진화한 팬덤 문화...",
+   "url": "https://www.cbci.co.kr/news/articleView.html?idxno=632650",
+   "press": "",
+   "pub_date": "2026-12-02T16:30:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "정서주, 커피에 소금 탄 듯 꿀 탄 듯…조덕배 '꿈에'",
+   "url": "https://www.newsis.com/view/NISX20261202_0003892706",
+   "press": "",
+   "pub_date": "2026-12-02T17:00:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "‘21세기 대군부인’, 역사왜곡 논란 안고 MBC 연기대상 앞으로…대상 ...",
+   "url": "https://www.wikitree.co.kr/articles/1179875",
+   "press": "",
+   "pub_date": "2026-12-02T23:28:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "fandom_music"
+  },
+  {
+   "title": "라프텔, 글로벌 OTT 공세 직면...독점작·팬덤 전략 시험대",
+   "url": "https://www.newswhoplus.com/news/articleView.html?idxno=75845",
+   "press": "",
+   "pub_date": "2026-12-03T05:00:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "그램퍼스, AI 인터랙티브 서비스 ‘이프라인’ 베타 서비스 실시",
+   "url": "https://game.donga.com/125384/",
+   "press": "",
+   "pub_date": "2026-12-02T16:50:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "H.O.T.에서 국민의힘으로?…‘국힘 굿즈’에 지갑 연 당원들",
+   "url": "https://www.segye.com/newsView/20261202516405?OutUrl=naver",
+   "press": "",
+   "pub_date": "2026-12-02T20:02:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "웰메이드 리에이블, 매장 11개 점 확보",
+   "url": "http://www.apparelnews.co.kr/news/news_view/?idx=229371",
+   "press": "",
+   "pub_date": "2026-12-02T22:04:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "fandom_music"
+  },
+  {
+   "title": "방미통위, 싱가포르서 'AI 활용 방송 콘텐츠' 투자 유치 나서",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008874141&plink=ORI&cooper=NAVER",
+   "press": "",
+   "pub_date": "2026-12-02T14:20:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "충남도·천안·아산, 문체부 복합 돔구장 '대규모·중규모' 모두 도전",
+   "url": "https://www.cctoday.co.kr/news/articleView.html?idxno=2241357",
+   "press": "",
+   "pub_date": "2026-12-02T15:50:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "외국인 발길은 늘었는데 객단가는 뚝...면세점 업계, K아이돌·K뷰티로 ...",
+   "url": "https://www.insight.co.kr/news/584547",
+   "press": "",
+   "pub_date": "2026-12-02T18:04:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "김용빈, 노란 사인 카드 들고 미소…무대 밖에서도 빛난 팬사랑",
+   "url": "https://www.jemin.com/news/articleView.html?idxno=849458",
+   "press": "",
+   "pub_date": "2026-12-02T21:08:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "fandom_music"
+  },
+  {
+   "title": "하이브, 글로벌 준법경영 고도화 나서",
+   "url": "https://www.cnbizm.com/news/articleView.html?idxno=323527",
+   "press": "",
+   "pub_date": "2026-12-02T15:24:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "“즉각 중단하라” 박보검, 항공권 팔이에 법령 조항 나열까지..이례적...",
+   "url": "https://www.heraldmuse.com/article/10956939?ref=naver",
+   "press": "",
+   "pub_date": "2026-12-02T15:32:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ent_content"
+  },
+  {
+   "title": "[CES 2027 혁신상 수상 특집] 배우를 놓치지 않는 카메라와 관객과 대화...",
+   "url": "https://kr.aving.net/news/articleView.html?idxno=1817686",
+   "press": "",
+   "pub_date": "2026-12-02T17:14:00+09:00",
+   "stage": "1차",
+   "reason": "검토 한도 초과",
+   "section": "ai_tech"
+  },
+  {
+   "title": "국제 보안인증 받은 지 석 달 만에 뚫린 옵스나우…고객 개인정보·클라...",
+   "url": "https://www.hinews.co.kr/view.php?ud=202612021918241558cd8b879b3c_48",
+   "press": "",
+   "pub_date": "2026-12-02T19:22:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ai_tech"
+  },
+  {
+   "title": "[컬럼] 해커 없는 장애가 던진 질문, \"문제는 어디까지 퍼지는가\"",
+   "url": "https://www.datanet.co.kr/news/articleView.html?idxno=300822",
+   "press": "",
+   "pub_date": "2026-12-02T20:00:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ai_tech"
+  },
+  {
+   "title": "세일포인트 “AI 에이전트의 신원과 권한, 책임질 사람과 연결해야”",
+   "url": "https://byline.network/?p=9004111222630184",
+   "press": "",
+   "pub_date": "2026-12-02T20:00:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ai_tech"
+  },
+  {
+   "title": "알비레오, ‘2026 KWDA’ 스타 친필 사인 굿즈·애장품 140점 자선 경매...",
+   "url": "http://www.tvdaily.co.kr/read.php3?aid=17961955031811922010",
+   "press": "",
+   "pub_date": "2026-12-02T16:17:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "구글 vs 네이버…야구 팬심 잡기 경쟁 본격화",
+   "url": "http://www.srtimes.kr/news/articleView.html?idxno=219294",
+   "press": "",
+   "pub_date": "2026-12-02T17:26:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "[더in터뷰] '어쩌면 나도?' 듣다 보니 끄덕…미리 보는 2027 트렌드",
+   "url": "https://news.jtbc.co.kr/article/NB12330950?influxDiv=NAVER",
+   "press": "",
+   "pub_date": "2026-12-02T18:58:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ai_tech"
+  },
+  {
+   "title": "삼성전자·삼성디스플레이·삼성메디슨, 신성장동력 확충 '잰걸음'",
+   "url": "https://www.techm.kr/news/articleView.html?idxno=157996",
+   "press": "",
+   "pub_date": "2026-12-02T14:40:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "극장 비상구 안내부터 '모솔2' 맥주까지…넷플릭스, 광고도 '보는 재미...",
+   "url": "https://www.newsis.com/view/NISX20261202_0003892623",
+   "press": "",
+   "pub_date": "2026-12-02T15:19:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "TV 제조사 ‘FAST’ 콘텐츠·서비스 확대",
+   "url": "https://sports.donga.com/it/article/all/20261202/135128940/1",
+   "press": "",
+   "pub_date": "2026-12-02T15:36:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "스마트 안경 이어 손바닥 AI 비서… 메타, 전용 기기로 승부",
+   "url": "https://it.chosun.com/news/articleView.html?idxno=3000000002441",
+   "press": "",
+   "pub_date": "2026-12-02T17:32:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ai_tech"
+  },
+  {
+   "title": "카카오엔터테인먼트, 저작권 보호 정부 포상 2개 부문 동시 수상",
+   "url": "https://www.lawissue.co.kr/view.php?ud=202612021439143091204ead0791_12",
+   "press": "",
+   "pub_date": "2026-12-02T14:40:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "BTS·블랙핑크 끌고 코르티스 밀고…K팝 음반, 다시 '1억장 시대'",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=01259526645674912&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "press": "",
+   "pub_date": "2026-12-03T06:04:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "앰배서더에서 공동 창작자로 … 명품·K팝 협업 새 공식",
+   "url": "https://www.mk.co.kr/article/12224122",
+   "press": "",
+   "pub_date": "2026-12-02T16:51:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "fandom_music"
+  },
+  {
+   "title": "롯데월드 퍼레이드 중 갑자기 ‘우르르’…관객 난입 이유가 ‘쿠키’...",
+   "url": "https://www.mk.co.kr/article/12224153",
+   "press": "",
+   "pub_date": "2026-12-02T17:04:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "하이브 18만5100원 소폭 하락 마감…3분기 영업흑자",
+   "url": "https://www.job-post.co.kr/news/articleView.html?idxno=242532",
+   "press": "",
+   "pub_date": "2026-12-02T15:54:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "세븐틴 우지, 김영대X로운 피지컬 뛰어넘나?→'군복핏' 최강자 가린다",
+   "url": "http://enews.imbc.com/News/RetrieveNewsInfo/526777",
+   "press": "",
+   "pub_date": "2026-12-02T18:22:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "fandom_music"
+  },
+  {
+   "title": "\"하늘에서도 시청한다\"...웨이브, 진에어 기내 스트리밍 개시",
+   "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=889608",
+   "press": "",
+   "pub_date": "2026-12-02T15:56:00+09:00",
+   "stage": "1차",
+   "reason": "같은 사안 대표 기사로 검토",
+   "section": "ent_content"
+  },
+  {
+   "title": "'4000일의 기적' 베스티 \"킬힐 신고 안무 연습, 몸이 기억..역주행은 특별한 선물\" [직격인터뷰]",
+   "url": "http://www.osen.co.kr/article/G1112917836",
+   "press": "OSEN",
+   "pub_date": "2026-12-03T07:41:00+09:00",
+   "stage": "2차",
+   "reason": "아티스트 개인 활동 및 역주행 소식으로 사업 판단 무관",
+   "section": "fandom_music"
+  },
+  {
+   "title": "2026 유튜브 리캡 보는 법…올해 내 유튜브 취향은?",
+   "url": "https://www.etoday.co.kr/news/view/2656101",
+   "press": "이투데이",
+   "pub_date": "2026-12-03T07:28:00+09:00",
+   "stage": "2차",
+   "reason": "요약할 내용 부족(요약 247자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "[Tech Insight] \"세상을 먹어 치운 소프트웨어가 굶어 죽고 있다\"",
+   "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720163",
+   "press": "디지털투데이",
+   "pub_date": "2026-12-02T21:40:00+09:00",
+   "stage": "2차",
+   "reason": "일반 소프트웨어 시장의 AI 영향 분석으로 팬덤 엔터 무관",
+   "section": "ai_tech"
+  },
+  {
+   "title": "한양증권 \"엔키AX, AI 콘텐츠 사업 안착...내년 영업이익률 21% 전망\"",
+   "url": "http://www.paxetv.com/news/articleView.html?idxno=288473",
+   "press": "팍스경제TV",
+   "pub_date": "2026-12-02T14:02:00+09:00",
+   "stage": "2차",
+   "reason": "웹툰 IP 기반 플랫폼 실적 전망으로 엔터 팬덤 무관",
+   "section": "ent_content"
+  },
+  {
+   "title": "[단독] 핑클, 오늘(2일) 완전체 첫 라방..KBS와 손잡은 데뷔 30주년 로드맵 (종합)",
+   "url": "http://www.osen.co.kr/article/G1112917736",
+   "press": "OSEN",
+   "pub_date": "2026-12-02T14:04:00+09:00",
+   "stage": "2차",
+   "reason": "아티스트 개인 활동 및 방송 출연 단신",
+   "section": "ent_content"
+  },
+  {
+   "title": "CJ제일제당, '2026 대한민국광고대상' 2개 부문 수상… 캠페인 성과 인정",
+   "url": "http://www.ttlnews.com/news/articleView.html?idxno=3168528",
+   "press": "퍼블릭뉴스통신(Public news-network for TTL)",
+   "pub_date": "2026-12-02T16:50:00+09:00",
+   "stage": "2차",
+   "reason": "식품 브랜드 광고제 수상 단신",
+   "section": "ent_content"
+  },
+  {
+   "title": "[현장] 게임은 '하는' 콘텐츠…웹툰 IP가 게임에서 살아남는 조건",
+   "url": "http://www.thevaluenews.co.kr/news/view.php?idx=203947",
+   "press": "",
+   "pub_date": "2026-12-02T16:20:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "ent_content"
+  },
+  {
+   "title": "\"AI가 대신 결제해도 카드사는 모른다\"…'피클'이 불붙인 대리결제 논란",
+   "url": "https://www.news1.kr/finance/insurance-card/6374007",
+   "press": "뉴스1",
+   "pub_date": "2026-12-02T18:27:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "Redeye extends Drag City partnership to UK and Ireland, as distributor says its UK revenue has doubled since 2023",
+   "url": "https://www.musicbusinessworldwide.com/redeye-extends-drag-city-partnership-to-uk-and-ireland-as-distributor-says-its-uk-revenue-has-doubled-since-2023/",
+   "press": "Music Business Worldwide",
+   "pub_date": "2026-12-02T20:27:26+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "Bad Bunny is Spotify’s most-streamed artist globally for a record fifth time, with over 19.5B streams in 2026",
+   "url": "https://www.musicbusinessworldwide.com/spotify-wrapped-2026-bad-bunny-is-the-platforms-most-streamed-artist-globally-for-a-record-fifth-time-with-over-19-5bn-streams/",
+   "press": "Music Business Worldwide",
+   "pub_date": "2026-12-02T22:48:32+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "머무르 '꿈꾸던 어른이 되었나요?' 1위에...조덕배가 답했다",
+   "url": "https://www.mydaily.co.kr/page/view/2026120221085327024",
+   "press": "마이데일리",
+   "pub_date": "2026-12-02T22:14:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(364자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "제주에 AI 데이터센터‥\"남는 재생에너지 활용\"",
+   "url": "https://jejumbc.com/NewsArticle/876670",
+   "press": "제주MBC",
+   "pub_date": "2026-12-02T21:26:00+09:00",
+   "stage": "2차",
+   "reason": "AI & Tech 기준 미달",
+   "section": "ai_tech"
+  },
+  {
+   "title": "[샷!] \"결국 올 게 왔네요\"…역사의 뒤안길로 가는 음반 매장",
+   "url": "https://www.yna.co.kr/view/AKR20261202124700505?input=1195m",
+   "press": "연합뉴스",
+   "pub_date": "2026-12-03T05:50:00+09:00",
+   "stage": "2차",
+   "reason": "단순 오프라인 매장 철수 소식",
+   "section": "ent_content"
+  },
+  {
+   "title": "[더벨]'RBW 새 캐시카우' 엑스러브, 북미 공략 '청신호'",
+   "url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612011344303000105652",
+   "press": "더벨",
+   "pub_date": "2026-12-03T07:02:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "ent_content"
+  },
+  {
+   "title": "번 돈 95% 주주환원 크래프톤⋯AI 대규모 투자 '곳간' 부담 커지나",
+   "url": "http://www.inews24.com/view/2032984",
+   "press": "아이뉴스24",
+   "pub_date": "2026-12-02T15:50:00+09:00",
+   "stage": "2차",
+   "reason": "게임사 크래프톤 재무 및 AI 인프라 투자 소식",
+   "section": "ent_content"
+  },
+  {
+   "title": "\"'혁신 특허·AI 신기술' 총망라\"…지식재산처, '2026 대한민국 지식재산대전' 화려한 개막",
+   "url": "http://www.bizwnews.com/news/articleView.html?idxno=153976",
+   "press": "비즈월드",
+   "pub_date": "2026-12-02T19:08:00+09:00",
+   "stage": "2차",
+   "reason": "지식재산대전 일반 특허 수상 소식",
+   "section": "ai_tech"
+  },
+  {
+   "title": "스마일게이트 퓨처랩, 기획전시 예정...\"IP 성장 모습 선봬\"",
+   "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=889618",
+   "press": "한스경제",
+   "pub_date": "2026-12-02T17:26:00+09:00",
+   "stage": "2차",
+   "reason": "인디게임 기획전 행사 안내",
+   "section": "ent_content"
+  },
+  {
+   "title": "NCT 도영부터 더보이즈 뉴까지…믿고 보는 '뮤배돌' 누구?",
+   "url": "http://enews.imbc.com/News/RetrieveNewsInfo/526778",
+   "press": "MBC",
+   "pub_date": "2026-12-02T18:53:00+09:00",
+   "stage": "2차",
+   "reason": "엠넷플러스 팬덤 플랫폼의 단순 투표 이벤트 안내",
+   "section": "fandom_music"
+  },
+  {
+   "title": "상명대, 인공지능 활용 대중음악 콘텐츠 제작 교육",
+   "url": "https://www.naeil.com/news/read/610950?ref=naver",
+   "press": "내일신문",
+   "pub_date": "2026-12-02T20:56:00+09:00",
+   "stage": "2차",
+   "reason": "대학생 대상 AI 음악 콘텐츠 제작 교육 프로그램 안내",
+   "section": "fandom_music"
+  },
+  {
+   "title": "한류관광객 10명 중 6명 한국 다시 찾는다... 관광공사, 지역여행으로 ...",
+   "url": "https://vop.co.kr/A00001697871.html",
+   "press": "",
+   "pub_date": "2026-12-02T16:50:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "Warner Chappell Music hires Kobalt’s Kenny McGoff as EVP, Head of International A&R",
+   "url": "https://www.musicbusinessworldwide.com/warner-chappell-music-hires-kobalts-kenny-mcgoff-as-evp-head-of-international-ar/",
+   "press": "Music Business Worldwide",
+   "pub_date": "2026-12-02T23:00:49+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "Armenta Signs With Double P, Peso Pluma Calls Him ‘An Incredible Talent for Storytelling’",
+   "url": "https://www.billboard.com/pro/armenta-signs-peso-pluma-george-prajin-double-p-management/",
+   "press": "Billboard",
+   "pub_date": "2026-12-03T00:00:00+09:00",
+   "stage": "2차",
+   "reason": "해외 아티스트 매니지먼트 계약 단신",
+   "section": "fandom_music"
+  },
+  {
+   "title": "정서주 \"조덕배 선배님 '꿈에' 리메이크 영광…꿈 이뤄 행복\"",
+   "url": "https://www.yna.co.kr/view/AKR20261202135500005?input=1195m",
+   "press": "연합뉴스",
+   "pub_date": "2026-12-02T16:13:00+09:00",
+   "stage": "2차",
+   "reason": "아티스트 리메이크 발매 및 개인 인터뷰 소식",
+   "section": "fandom_music"
+  },
+  {
+   "title": "유퀴즈 시청률 4.4%…베스티, 마이너스 1억에서 빌보드까지",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16292064",
+   "press": "톱스타뉴스",
+   "pub_date": "2026-12-03T07:42:00+09:00",
+   "stage": "2차",
+   "reason": "아티스트 개인 활동 및 방송 출연 소식",
+   "section": "fandom_music"
+  },
+  {
+   "title": "시리즈벤처스, ‘광고·공동구매·자체 브랜드’ 연결한 웰니스 뷰티 기업 쏘핏에 투자",
+   "url": "https://www.venturesquare.net/1133422/",
+   "press": "벤처스퀘어",
+   "pub_date": "2026-12-02T14:51:00+09:00",
+   "stage": "2차",
+   "reason": "일반 뷰티 커머스 투자 소식으로 팬덤 무관",
+   "section": "ent_content"
+  },
+  {
+   "title": "'K콘텐츠 등용문' 넷플릭스, 뷰티·푸드 수출길도 연다",
+   "url": "https://www.hankyung.com/article/2026120253981",
+   "press": "한국경제",
+   "pub_date": "2026-12-02T18:43:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(278자)",
+   "section": "ent_content"
+  },
+  {
+   "title": "블리자드, 구작 IP에 다시 힘 싣는다…전담 조직 신설",
+   "url": "http://game.dailyesports.com/view.php?ud=20261202163622630521ad998911_26",
+   "press": "데일리게임",
+   "pub_date": "2026-12-02T16:38:00+09:00",
+   "stage": "2차",
+   "reason": "게임 IP 개발 조직 신설로 팬덤 사업과 무관",
+   "section": "ent_content"
+  },
+  {
+   "title": "아이브, 오늘(2일) PUBG 협업 신곡 'Renegade' 발매 및 MV 공개",
+   "url": "https://www.stardailynews.co.kr/news/articleView.html?idxno=603754",
+   "press": "스타데일리뉴스",
+   "pub_date": "2026-12-02T16:34:00+09:00",
+   "stage": "2차",
+   "reason": "아티스트 신곡 발매 및 게임 협업 단신",
+   "section": "fandom_music"
+  },
+  {
+   "title": "[게임업계 소식] 연말 콘텐츠 업데이트 활발...신규 서버·이용자 행사도",
+   "url": "https://www.ekoreanews.co.kr/news/articleView.html?idxno=89522",
+   "press": "이코리아",
+   "pub_date": "2026-12-02T16:42:00+09:00",
+   "stage": "2차",
+   "reason": "다양한 게임사 업데이트 및 행사의 종합 단신",
+   "section": "fandom_music"
+  },
+  {
+   "title": "열혈강호, 32년 무협만화의 여정을 한자리에…코엑스에 ‘추억의 만화방’ 조성",
+   "url": "https://www.venturesquare.net/1133419/",
+   "press": "벤처스퀘어",
+   "pub_date": "2026-12-02T14:50:00+09:00",
+   "stage": "2차",
+   "reason": "만화 IP 완결 및 전시회 안내 단신",
+   "section": "ent_content"
+  },
+  {
+   "title": "각자도생 끝났다…증권사들, 토큰증권 '동맹 경쟁' 점화",
+   "url": "https://www.g-enews.com/view.php?ud=202612021549316302153ddfb15a_1",
+   "press": "글로벌이코노믹",
+   "pub_date": "2026-12-02T15:50:00+09:00",
+   "stage": "2차",
+   "reason": "토큰증권 관련 금융권 제휴 및 시장 동향",
+   "section": "ent_content"
+  },
+  {
+   "title": "스트레이 키즈, 미국 빌보드 연말 결산 차트 휩쓸었다…올해도 눈부신 성과",
+   "url": "https://www.xportsnews.com/article/2225106",
+   "press": "엑스포츠뉴스",
+   "pub_date": "2026-12-02T14:49:00+09:00",
+   "stage": "2차",
+   "reason": "스트레이 키즈 빌보드 차트 성적 단신",
+   "section": "ent_content"
+  },
+  {
+   "title": "한양증권, 엔키AX AI챗 성장 주목",
+   "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=889594",
+   "press": "한스경제",
+   "pub_date": "2026-12-02T16:24:00+09:00",
+   "stage": "2차",
+   "reason": "증권사 리포트 및 AI 캐릭터 챗 실적 분석",
+   "section": "ent_content"
+  },
+  {
+   "title": "KB국민은행, 금융결제원과 AI 에이전트 결제 생태계 조성을 위한 MOU체결 外",
+   "url": "https://www.rcast.co.kr/news/articleView.html?idxno=32232",
+   "press": "리얼캐스트",
+   "pub_date": "2026-12-02T20:56:00+09:00",
+   "stage": "2차",
+   "reason": "은행권 AI 결제 생태계 MOU로 팬덤·엔터 무관",
+   "section": "ai_tech"
+  },
+  {
+   "title": "Stim and IFPI Sweden launch ‘world’s first’ collective license covering songs and recordings in podcasts, with Universal Music on board",
+   "url": "https://www.musicbusinessworldwide.com/stim-and-ifpi-sweden-launch-worlds-first-collective-license-for-music-in-podcasts-with-universal-music-on-board/",
+   "press": "Music Business Worldwide",
+   "pub_date": "2026-12-02T20:22:50+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "K-pop IP company MuseM plans overseas push as it prepares for IPO after Series B takes total funding to $33M",
+   "url": "https://www.musicbusinessworldwide.com/k-pop-ip-company-musem-plans-overseas-push-as-it-prepares-for-ipo-after-series-b-takes-total-funding-to-33m/",
+   "press": "Music Business Worldwide",
+   "pub_date": "2026-12-02T20:45:23+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "Japan’s Avex sees H1 revenues rise 14.8% YoY to around $450M, as operating profit more than triples",
+   "url": "https://www.musicbusinessworldwide.com/japans-avex-sees-h1-revenues-rise-14-8-yoy-to-around-450m-as-operating-profit-more-than-triples/",
+   "press": "Music Business Worldwide",
+   "pub_date": "2026-12-02T21:23:26+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(0자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "[TVis] 역주행 베스티 “빌보드가 이렇게 쉽게 오를 수 있는 건가” (‘유퀴즈’)",
+   "url": "https://isplus.com/article/view/isp202612020293",
+   "press": "일간스포츠",
+   "pub_date": "2026-12-02T21:48:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(487자)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "유튜버가 기획하고 더본이 만든다…식품 커머스 손잡은 더본·샌드박스",
+   "url": "https://www.sportsseoul.com/news/read/1653856?ref=naver",
+   "press": "스포츠서울",
+   "pub_date": "2026-12-02T15:57:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: 더본코리아, 샌드박스와 업무협약…크리에이터 기반 식품 커머스 확대"
+  },
+  {
+   "title": "JYP Ent. 5만200원 마감…공연·음반이 분기 매출 뒷받침",
+   "url": "https://www.job-post.co.kr/news/articleView.html?idxno=242517",
+   "press": "잡포스트(JOBPOST)",
+   "pub_date": "2026-12-02T15:48:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: JYP Ent. 5만200원 마감…공연·음반이 분기 매출 뒷받침"
+  },
+  {
+   "title": "일상 접수 ‘AI 비서’ 실수 땐 누구 탓?",
+   "url": "https://www.segye.com/newsView/20261202516890?OutUrl=naver",
+   "press": "세계일보",
+   "pub_date": "2026-12-02T19:32:00+09:00",
+   "section": "ai_tech",
+   "stage": "중복",
+   "reason": "같은 사안: 일상 접수 ‘AI 비서’ 실수 든 누구 탓?"
+  },
+  {
+   "title": "리센느 원이, ‘충주맨’ 김선태 제치고 올해 최고 인기 유튜버",
+   "url": "https://www.hani.co.kr/arti/culture/music/1290197.html",
+   "press": "한겨레",
+   "pub_date": "2026-12-02T16:30:00+09:00",
+   "section": "fandom_music",
+   "stage": "중복",
+   "reason": "같은 사안: 리센느 원이, ‘충주맨’ 김선태 제치고 올해 최고 인기 유튜버"
+  },
+  {
+   "title": "K게임 알고 보니 구관이 명관이었나",
+   "url": "https://www.mk.co.kr/article/12220174",
+   "press": "매일경제",
+   "pub_date": "2026-12-02T21:01:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: K게임 알고 보니 구관이 명관이었나"
+  },
+  {
+   "title": "3N, 연말 서브컬처 신작 경쟁…日 코믹마켓·AGF서 팬심 공략",
+   "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261202010000991",
+   "press": "아시아투데이",
+   "pub_date": "2026-12-02T16:00:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: 3N, 연말 서브컬처 신작 경쟁…日 코믹마켓·AGF서 팬심 공략"
+  },
+  {
+   "title": "[WIKI 현장] 네이버웹툰, 릴레이 팝업에서 웹툰 축제까지…IP 사업 저변 확대",
+   "url": "https://www.wikileaks-kr.org/news/articleView.html?idxno=195662",
+   "press": "위키리크스한국",
+   "pub_date": "2026-12-02T17:50:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: [WIKI 현장] 네이버웹툰, 릴레이 팝업에서 웹툰 축제까지…IP 사업 저변 확대"
+  },
+  {
+   "title": "'AGF 2026' 출격 넥슨…'블루 아카이브' 명성 잇는다",
+   "url": "https://www.getnews.co.kr/news/articleView.html?idxno=889289",
+   "press": "글로벌경제신문",
+   "pub_date": "2026-12-03T06:00:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: 'AGF 2026' 출격 넥슨…'블루 아카이브' 명성 잇는다"
+  },
+  {
+   "title": "한국 광고주 공략 나선 넷플릭스 “K콘텐츠 팬덤, 韓기업에 잇는다”",
+   "url": "https://www.etoday.co.kr/news/view/2655998",
+   "press": "이투데이",
+   "pub_date": "2026-12-02T17:04:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: 한국 광고주 공략 나선 넷플릭스 “K콘텐츠 팬덤, 韓기업에 잇는다”"
+  },
+  {
+   "title": "웹툰, 영화·공연·게임으로 확대…K-콘텐츠, IP확장 본격화",
+   "url": "https://www.dongponews.net/news/articleView.html?idxno=62045",
+   "press": "재외동포신문",
+   "pub_date": "2026-12-02T19:14:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: 웹툰, 영화·공연·게임으로 확대…K-콘텐츠, IP확장 본격화"
+  },
+  {
+   "title": "역시 ‘안원잘부’…올해 씹어먹은 ‘유튜브’ 인기 채널·영상은",
+   "url": "https://www.nongmin.com/article/20261202500412",
+   "press": "농민신문",
+   "pub_date": "2026-12-02T19:19:00+09:00",
+   "section": "fandom_music",
+   "stage": "중복",
+   "reason": "같은 사안: 역시 ‘안원잘부’…올해 씹어먹은 ‘유튜브’ 인기 채널·영상은"
+  },
+  {
+   "title": "SOOP, AGF 첫 공식 스폰서 참가…버추얼 스트리머 팬 행사 마련",
+   "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=316814",
+   "press": "스트레이트뉴스",
+   "pub_date": "2026-12-02T17:00:00+09:00",
+   "section": "fandom_music",
+   "stage": "중복",
+   "reason": "같은 사안: SOOP, AGF 첫 공식 스폰서 참가…버추얼 스트리머 팬 행사 마련"
+  },
+  {
+   "title": "SK하이닉스 \"내년 1월 HBF 규격 공개…구글과 협력 확대\"[현장]",
+   "url": "http://www.inews24.com/view/2033187",
+   "press": "아이뉴스24",
+   "pub_date": "2026-12-02T19:33:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "\"AI 신규 계약 3배 급증\"…워크데이, 2027 회계연도 3분기 매출 27억500만달러 달성",
+   "url": "http://digitalchosun.dizzo.com/site/data/html_dir/2026/12/02/2026120280012.html",
+   "press": "디지틀조선일보",
+   "pub_date": "2026-12-02T18:50:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "\"시청률에 관심사까지 집계해 TV광고 효율 높인다\"",
+   "url": "https://www.fnnews.com/news/202612021340411621",
+   "press": "파이낸셜뉴스",
+   "pub_date": "2026-12-02T14:21:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "포스타입, 한투·메리츠증권과 IPO 주관사단 구성",
+   "url": "https://www.newspost.kr/news/articleView.html?idxno=228030",
+   "press": "뉴스포스트",
+   "pub_date": "2026-12-02T14:26:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "한한령 해빙에 첫 물꼬…TTR, 中중앙국영문화기업과 AI콘텐츠사업 본계약",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=03293126645674584&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "press": "이데일리",
+   "pub_date": "2026-12-02T14:41:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "호텔까지 상표까지 낸 '나혼렙'…IP 확장 비결은? [현장]",
+   "url": "https://www.ddaily.co.kr/page/view/2026120213503648846",
+   "press": "디지털데일리",
+   "pub_date": "2026-12-02T14:47:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "' 워너브라더스 1.4조 베팅⋯정용진의 승부수 통할까",
+   "url": "https://www.autodaily.co.kr/news/articleView.html?idxno=602665",
+   "press": "엠투데이",
+   "pub_date": "2026-12-02T14:52:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "\"웹툰 줄폐업할 때 종이만화 영업익 255% 폭증\"…'귀칼·체인소맨'이 부른 대반전",
+   "url": "https://www.mt.co.kr/tech/2026/12/02/2026120211005162288",
+   "press": "머니투데이",
+   "pub_date": "2026-12-02T15:27:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "번개장터, 중고거래 넘어 커뮤니티로…당근과 경쟁 격화",
+   "url": "https://www.etnews.com/20261202000105",
+   "press": "전자신문",
+   "pub_date": "2026-12-02T15:59:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "스트레이 키즈, 美 빌보드 연간 음반 판매 1위… K팝 최초",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=03735926645674584&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "press": "이데일리",
+   "pub_date": "2026-12-02T16:19:00+09:00",
+   "section": "fandom_music",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "누구나 '딸깍'으로 노래 만든다 … 매경플러스서 작곡비밀 대공개",
+   "url": "https://www.mk.co.kr/article/12224116",
+   "press": "매일경제",
+   "pub_date": "2026-12-02T16:47:00+09:00",
+   "section": "fandom_music",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "\"스마트폰 없어도 돼\"… AI 비서 경쟁 치열",
+   "url": "https://www.mk.co.kr/article/12224183",
+   "press": "매일경제",
+   "pub_date": "2026-12-02T17:19:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "출격 앞둔 모두의 AI…SKT·KT·카카오, 외산 공세 속 전략 시험대",
+   "url": "https://www.bloter.net/news/articleView.html?idxno=680264",
+   "press": "블로터",
+   "pub_date": "2026-12-02T17:41:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "톱스타 없이 시즌4까지 흥행…'신병', 탄탄한 IP 앞세워 스크린까지 진군 [TEN스타필드]",
+   "url": "https://www.tenasia.co.kr/article/2026120246124",
+   "press": "텐아시아",
+   "pub_date": "2026-12-02T18:01:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "[주간보안동향] 대신 로그인하는 AI 에이전트 ‘피클’ 차단 나선 플랫폼 外",
+   "url": "https://it.donga.com/110054/",
+   "press": "IT동아",
+   "pub_date": "2026-12-02T18:04:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "우리가 알던 AI를 넘다…‘앤트로픽 웨이브’ [스페셜리포트]",
+   "url": "https://www.mk.co.kr/article/12220036",
+   "press": "매일경제",
+   "pub_date": "2026-12-02T21:01:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "\"치이카와부터 헬로키티·호빵맨까지…연말 전국 캐릭터 팝업 열풍\"",
+   "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000089208",
+   "press": "진일보 | 전남일보",
+   "pub_date": "2026-12-03T02:00:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "공들인 서비스 잇단 중단·지연… 새 먹거리 확보 비상 [네이버 2026 ②]",
+   "url": "https://it.chosun.com/news/articleView.html?idxno=3000000002418",
+   "press": "IT조선",
+   "pub_date": "2026-12-03T05:00:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "[기획] 서브 아닌 주류로…게임업계, '서브컬처'에 꽂히다",
+   "url": "http://www.newswatch.kr/news/articleView.html?idxno=82179",
+   "press": "뉴스워치",
+   "pub_date": "2026-12-03T06:00:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "'버추얼 아이돌' 데뷔 전 70억원 쏠린 이유…K팝 전문성·기술력 다 갖췄다[최애에 베팅]④",
+   "url": "https://view.asiae.co.kr/article/2026112609291106016",
+   "press": "아시아경제",
+   "pub_date": "2026-12-03T07:31:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 4)"
+  },
+  {
+   "title": "카카오, 스타트업 9개사와 공동 실증 성과 공유…사업화·투자 연계 추진",
+   "url": "https://www.thepowernews.co.kr/view.php?ud=202612021441135835de3f0aa1be_7",
+   "press": "더파워",
+   "pub_date": "2026-12-02T14:42:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "\"광고 봐도 싸면 OK\"…OTT, 5000억 광고시장 쟁탈전",
+   "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733703",
+   "press": "EBN",
+   "pub_date": "2026-12-02T14:52:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "삼성 TV 플러스, '세로 화면' 깔았다…숏폼·키즈 콘텐츠 라인업 확대",
+   "url": "https://www.the-pr.co.kr/news/articleView.html?idxno=63582",
+   "press": "The PR 더피알",
+   "pub_date": "2026-12-02T15:18:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "더본코리아, 샌드박스와 업무협약…크리에이터 기반 식품 커머스 확대",
+   "url": "https://daily.hankooki.com/news/articleView.html?idxno=1431392",
+   "press": "데일리한국",
+   "pub_date": "2026-12-02T15:20:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "트위그팜, K-콘텐츠 전용 지식 그래프 서비스 '케이 아틀라스' 출시",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218010",
+   "press": "AI타임스",
+   "pub_date": "2026-12-02T15:50:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "빅테크에 밀린 유통사 페이…CJ 퇴장, 롯데·이마트 '앱 올인'",
+   "url": "https://www.bloter.net/news/articleView.html?idxno=680228",
+   "press": "블로터",
+   "pub_date": "2026-12-02T15:54:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "언타이틀 서울, \"리쿠가 입었대\" 무서운 입소문 … 1020 사로잡으며 매출 8배 늘어 [요즘 뜨는 브랜드]",
+   "url": "https://www.mk.co.kr/article/12224073",
+   "press": "매일경제",
+   "pub_date": "2026-12-02T16:06:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "무신사, 日 연말 공략 나선다…98개 브랜드 시부야 집결",
+   "url": "https://www.ngetnews.com/news/articleView.html?idxno=556518",
+   "press": "뉴스저널리즘",
+   "pub_date": "2026-12-02T16:08:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "커넥스페이스, 생성형 AI 활용 커미션에 ‘사전 고지·건별 동의’ 규칙 운영",
+   "url": "https://www.dt.co.kr/article/12098560?ref=naver",
+   "press": "디지털타임스",
+   "pub_date": "2026-12-02T16:28:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "유튜브가 돌아본 2026년, 올해를 달군 콘텐츠는",
+   "url": "https://byline.network/?p=9004111222630126",
+   "press": "바이라인네트워크",
+   "pub_date": "2026-12-02T16:40:00+09:00",
+   "section": "fandom_music",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "K-드라마에 빠진 시청자를 브랜드 팬으로…넷플릭스, 한국 기업 광고 공략",
+   "url": "https://byline.network/?p=9004111222630113",
+   "press": "바이라인네트워크",
+   "pub_date": "2026-12-02T16:48:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "에버랜드, 10m 트리서 소원 빌고 밤하늘엔 불꽃…마법 같은 축제 시작됐다",
+   "url": "https://www.hankyung.com/article/2026120237941",
+   "press": "한국경제",
+   "pub_date": "2026-12-02T17:00:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "TFT, 신규 세트 19 ‘프리즘 투어’ 출시",
+   "url": "https://game.donga.com/125389/",
+   "press": "동아일보",
+   "pub_date": "2026-12-02T17:04:00+09:00",
+   "section": "fandom_music",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "[오늘가요] 아이브, 이번엔 배그와⋯타블로 지원사격 '레니게이드' 발매",
+   "url": "http://www.joynews24.com/view/2033129",
+   "press": "아이뉴스24",
+   "pub_date": "2026-12-02T17:06:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "스마일게이트, 12월 로스트아크 유저 행사와 인디게임 축제 연이어",
+   "url": "http://www.koreastocknews.com/news/articleView.html?idxno=122629",
+   "press": "증권경제신문",
+   "pub_date": "2026-12-02T17:08:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "조덕배, AI에 1위 뺏긴 가요계에 소신 발언…\"인간만이 낼 수 있는 감성 있다\"(엑's 현장)[종합]",
+   "url": "https://www.xportsnews.com/article/2225136",
+   "press": "엑스포츠뉴스",
+   "pub_date": "2026-12-02T17:50:00+09:00",
+   "section": "fandom_music",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "웹툰의 이유 있는 외출…\"팬덤에서 산업으로\" [현장]",
+   "url": "https://www.ddaily.co.kr/page/view/2026120217241591218",
+   "press": "디지털데일리",
+   "pub_date": "2026-12-02T17:55:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "[TV톡] '피의 게임'부터 '아레나'까지…웨이브는 왜 서바이벌에 빠졌나",
+   "url": "http://enews.imbc.com/News/RetrieveNewsInfo/526751",
+   "press": "MBC",
+   "pub_date": "2026-12-02T18:01:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "“우리 얘기 같아, 한국과 상관 없는데도 자부심 느껴”…세계 시청자 울린 '100일의 거짓말'",
+   "url": "https://www.etnews.com/20261202000516",
+   "press": "전자신문",
+   "pub_date": "2026-12-02T18:23:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "SOOP, 'AGF 2026'서 버추얼 팬덤 공략… 팬미팅부터 음악 콘텐츠까지",
+   "url": "https://www.getnews.co.kr/news/articleView.html?idxno=889305",
+   "press": "글로벌경제신문",
+   "pub_date": "2026-12-02T19:00:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "캐럴이 점령한 美 빌보드 톱5…정상은 여전히 컨트리",
+   "url": "https://biz.heraldcorp.com/article/10957235?ref=naver",
+   "press": "헤럴드경제",
+   "pub_date": "2026-12-02T19:05:00+09:00",
+   "section": "fandom_music",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "해외 평가서 KT 11점, SKT 9점인데...'모두의 AI' 90% 성능 진짜?",
+   "url": "https://www.thelec.kr/news/articleView.html?idxno=66272",
+   "press": "디일렉(THE ELEC)",
+   "pub_date": "2026-12-02T19:20:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "앤트로픽이 뒤흔든 암호화 기술의 미래…비탈릭 부테린은 왜 새로운 암호 체계 요구했나-코인리더스",
+   "url": "http://coinreaders.com/275196",
+   "press": "코인리더스",
+   "pub_date": "2026-12-02T21:18:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "[기획] 데브시스터즈, 쿠키런 IP 사업 성장…국내 매출 2.7배",
+   "url": "https://www.kfenews.co.kr/news/articleView.html?idxno=669240",
+   "press": "한국금융경제신문",
+   "pub_date": "2026-12-02T21:42:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 30건 (중요도 3)"
+  },
+  {
+   "title": "AWS, AI가 작성한 코드 1분 만에 서비스로…새로운 ‘앰플리파이’ 선보이다",
+   "url": "https://www.venturesquare.net/1133533/",
+   "press": "벤처스퀘어",
+   "pub_date": "2026-12-02T22:41:00+09:00",
    "section": "ai_tech",
    "stage": "선별",
    "reason": "게재 상한 30건 (중요도 3)"
