@@ -1142,7 +1142,8 @@ def main(argv=None):
     day = until.strftime("%Y-%m-%d")
     path = DAYS_DIR / f"{day}.json"
     prev = read_json(path, {"items": [], "excluded": []})
-    have = {r["url"] for r in prev["items"]}
+    # 사용자가 화면에서 삭제한 기사(removed)는 다시 싣지 않는다
+    have = {r["url"] for r in prev["items"]} | {r["url"] for r in prev.get("removed", [])}
     new = [r for r in records if r["url"] not in have]
     # 중요도 기준 미달은 싣지 않음(상한을 억지로 채우지 않음). 꼭 실어야 할 기사는 예외
     min_imp = cfg.get("min_importance", 3)
@@ -1151,7 +1152,8 @@ def main(argv=None):
                   "stage": "선별", "reason": f"중요도 {r['importance']} (기준 {min_imp} 미만)"} for r in low]
     low_urls = {r["url"] for r in low}
     new = [r for r in new if r["url"] not in low_urls]
-    slots = max(0, cap - len(prev["items"]))
+    # soft_cap(기본 켬): 게재 건수 상한 없음. 기준(중요도·관련성)을 통과한 기사는 모두 싣는다
+    slots = len(new) if cfg.get("soft_cap", True) else max(0, cap - len(prev["items"]))
     new.sort(key=lambda r: (-r["importance"], 0 if r.get("must_include") else 1,
                             0 if r["section"] == "own" else 1, r["pub_date"]))
     take, rest = new[:slots], new[slots:]
@@ -1175,6 +1177,7 @@ def main(argv=None):
         "ai": {k: v for k, v in llm.STATS.items()},
         "items": sort_records(merged),
         "excluded": (prev.get("excluded", []) + excluded)[-400:],
+        "removed": prev.get("removed", []),
     })
 
     # 상태 갱신

@@ -109,7 +109,7 @@ def redo(day: str) -> None:
     records = capped
     cap = data.get("cap", cfg.get("cap_base", 30))
     records.sort(key=lambda r: (-r["importance"], 0 if r.get("must_include") else 1, 0 if r["section"] == "own" else 1))
-    slots = max(0, cap - len(keep_items))
+    slots = len(records) if cfg.get("soft_cap", True) else max(0, cap - len(keep_items))
     take, rest = records[:slots], records[slots:]
     extra = [r for r in rest if r.get("must_include") or r["importance"] >= 5][:cfg.get("must_include_overflow", 5)]
     for r in extra:

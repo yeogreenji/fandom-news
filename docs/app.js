@@ -44,6 +44,15 @@
     state.removed = Object.fromEntries(rows.slice(-500));   // 너무 쌓이지 않게 최근 500건
     store.set("removed", state.removed);
   }
+  // 삭제를 저장소에 기록하기까지 기다리는 시간(그 안에 되살리면 기록하지 않음)과 대기 목록
+  const UNDO_MS = 6500;
+  state.pending = new Map();
+  // 삭제를 저장소에 기록할 때 쓰는 GitHub 주소(Pages 주소에서 읽고, 안 되면 기본값)
+  const GH = {
+    owner: location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "yeogreenji",
+    repo: location.hostname.endsWith(".github.io") ? (location.pathname.split("/")[1] || "fandom-news") : "fandom-news",
+    branch: "main",
+  };
 
   // ── 데이터 ───────────────────────────────────
   async function loadIndex() {
@@ -108,11 +117,24 @@
     const days = await Promise.all(dates.map(loadDay));
     const seen = new Set();
     let items = [];
-    for (const d of days) for (const it of d.items || []) {
-      if (seen.has(it.url)) continue;
-      seen.add(it.url); items.push(it);
-    }
+    days.forEach((d, i) => {
+      for (const it of d.items || []) {
+        if (seen.has(it.url)) continue;
+        seen.add(it.url);
+        it._day = d.date || dates[i];   // 삭제를 저장소에 기록할 때 어느 날짜 파일을 고칠지 알기 위한 표시
+        items.push(it);
+      }
+    });
     const removedRows = items.filter(i => state.removed[i.url]);
+    // 저장소에 기록된 삭제(다른 화면·다른 날 삭제분)도 ‘삭제한 기사’에 보여 준다
+    const rowUrls = new Set(removedRows.map(r => r.url));
+    days.forEach((d, i) => {
+      for (const it of d.removed || []) {
+        if (rowUrls.has(it.url)) continue;
+        rowUrls.add(it.url);
+        removedRows.push({ ...it, _day: d.date || dates[i], _repo: true });
+      }
+    });
     items = items.filter(i => !state.removed[i.url]).filter(matchQ);
     const excluded = days.flatMap(d => d.excluded || []);
     const { rest, series } = splitSeries(items);
@@ -198,17 +220,117 @@
     state.picked.delete(it.url);
     saveRemoved(); savePicked();
     render();
+    // GitHub 저장 키가 등록돼 있으면, ‘되살리기’ 시간이 지난 뒤 저장소에도 기록한다(모든 화면에서 사라지고 다음 수집 때도 안 들어옴)
+    const token = store.get("ghToken", "");
+    if (token) state.pending.set(it.url, setTimeout(() => { state.pending.delete(it.url); commitDelete(it, token); }, UNDO_MS));
     toast(`삭제했습니다: ${it.title.length > 28 ? it.title.slice(0, 28) + "…" : it.title}`, "되살리기", () => restoreItems([it.url]));
   }
-  function restoreItems(urls) {
+  async function restoreItems(urls) {
+    urls.forEach(u => { const t = state.pending.get(u); if (t) { clearTimeout(t); state.pending.delete(u); } });
+    const committed = store.get("committed", {});
+    const rows = state.view.removedRows || [];
+    // 저장소에 이미 기록된 삭제는 저장소에서도 되돌려야 한다
+    const byDay = {};
+    for (const u of urls) {
+      const row = rows.find(r => r.url === u);
+      const day = committed[u] || (row && row._repo && row._day);
+      if (day) (byDay[day] ||= []).push(u);
+    }
+    if (Object.keys(byDay).length) {
+      const token = store.get("ghToken", "");
+      if (!token) return toast("저장소에 기록된 삭제라서, 되살리려면 ‘삭제 저장 설정’에서 키를 등록해야 해요.");
+      try {
+        for (const [day, list] of Object.entries(byDay)) {
+          await ghEditDay(day, data => {
+            let changed = false;
+            for (const u of list) {
+              const i = (data.removed || []).findIndex(x => x.url === u);
+              if (i < 0) continue;
+              const [row] = data.removed.splice(i, 1);
+              delete row.removed_at;
+              data.items.push(row);
+              data.excluded = (data.excluded || []).filter(x => !(x.url === u && x.stage === "수동 삭제"));
+              changed = true;
+            }
+            if (changed) data.stats = { ...(data.stats || {}), kept: data.items.length };
+            return changed;
+          }, `삭제 되살리기 ${list.length}건`, token);
+          list.forEach(u => {
+            delete committed[u];
+            // 사이트가 새로 배포되기 전에도 바로 보이도록 화면에 올려 둔 데이터도 같이 고친다
+            const c = state.cache[day];
+            const i = c ? (c.removed || []).findIndex(x => x.url === u) : -1;
+            if (i >= 0) { const [row] = c.removed.splice(i, 1); delete row.removed_at; c.items.push(row); }
+          });
+        }
+        store.set("committed", committed);
+      } catch (e) { return toast("저장소에서 되살리지 못했습니다(" + e.message + ")."); }
+    }
     urls.forEach(u => { delete state.removed[u]; });
     saveRemoved(); render();
     toast(urls.length === 1 ? "되살렸습니다." : `${urls.length}건 되살렸습니다.`);
   }
+
+  async function commitDelete(it, token) {
+    try {
+      const done = await ghEditDay(it._day, data => {
+        const i = (data.items || []).findIndex(x => x.url === it.url);
+        if (i < 0) return false;
+        const [row] = data.items.splice(i, 1);
+        (data.removed ||= []).push({ ...row, removed_at: new Date().toISOString() });
+        (data.excluded ||= []).push({
+          title: row.title, url: row.url, press: row.press, pub_date: row.pub_date, section: row.section,
+          stage: "수동 삭제", reason: "화면에서 삭제함",
+        });
+        data.stats = { ...(data.stats || {}), kept: data.items.length };
+        return true;
+      }, `수동 삭제: ${String(it.title).slice(0, 40)}`, token);
+      const c = store.get("committed", {}); c[it.url] = it._day; store.set("committed", c);
+      toast(done ? "삭제를 저장했습니다. 다른 화면에는 1~2분 뒤 반영돼요." : "이미 저장소에서 삭제된 기사예요.");
+    } catch (e) {
+      toast("저장에 실패했습니다(" + e.message + "). 이 브라우저에서는 숨겨 둔 상태예요.");
+    }
+  }
+
+  // ── GitHub 저장(삭제 기록) ────────────────────
+  const ghHeaders = t => ({ Authorization: "Bearer " + t, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" });
+  const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+  const b64enc = s => {
+    const b = new TextEncoder().encode(s); let bin = "";
+    for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+    return btoa(bin);
+  };
+  // 날짜 파일을 읽어 mutate(data)로 고친 뒤 커밋. 고칠 게 없으면 false. 동시에 다른 커밋이 있으면 다시 읽어 재시도
+  async function ghEditDay(date, mutate, message, token) {
+    const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/docs/data/days/${date}.json`;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const r = await fetch(`${url}?ref=${GH.branch}`, { headers: ghHeaders(token), cache: "no-store" });
+      if (r.status === 401 || r.status === 403) throw new Error("키가 맞지 않거나 권한이 없어요");
+      if (!r.ok) throw new Error("파일을 읽지 못했어요 " + r.status);
+      const meta = await r.json();
+      const data = JSON.parse(b64dec(meta.content));
+      if (!mutate(data)) return false;
+      const put = await fetch(url, {
+        method: "PUT", headers: { ...ghHeaders(token), "Content-Type": "application/json" },
+        body: JSON.stringify({ message, content: b64enc(JSON.stringify(data, null, 1)), sha: meta.sha, branch: GH.branch }),
+      });
+      if (put.ok) return true;
+      if (put.status !== 409 && put.status !== 422) throw new Error("저장하지 못했어요 " + put.status);
+    }
+    throw new Error("다른 저장과 겹쳤어요. 잠시 뒤 다시 시도해 주세요");
+  }
+
+  function setupToken() {
+    const cur = store.get("ghToken", "");
+    const v = prompt("삭제를 모든 화면에 저장하려면 GitHub 키를 붙여넣으세요.\n(fine-grained token · 이 저장소만 · Contents 읽기/쓰기)\n키는 이 브라우저에만 저장됩니다. 비우고 확인하면 등록이 해제됩니다." + (cur ? "\n\n※ 현재 등록되어 있어요." : ""), "");
+    if (v === null) return;
+    store.set("ghToken", v.trim());
+    toast(v.trim() ? "저장 키를 등록했습니다. 이제 삭제가 모든 화면에 반영돼요." : "저장 키를 해제했습니다.");
+  }
   function renderTrash(rows) {
     const box = document.createElement("section");
     box.className = "sec trash";
-    box.innerHTML = `<header><h2>삭제한 기사</h2><span class="ko">이 브라우저에서만 숨겨진 기사 · 되살리면 목록에 다시 나타납니다</span><span class="count">${rows.length}건</span></header>`;
+    box.innerHTML = `<header><h2>삭제한 기사</h2><span class="ko">삭제 저장 키가 없으면 이 브라우저에서만 숨겨져요 · 되살리면 목록에 다시 나타납니다</span><span class="count">${rows.length}건</span></header>`;
     if (!rows.length) { box.insertAdjacentHTML("beforeend", `<p class="empty">이 기간에 삭제한 기사가 없습니다.</p>`); return box; }
     const name = Object.fromEntries(SECTIONS.map(([k, , ko]) => [k, ko]));
     box.insertAdjacentHTML("beforeend", `<div class="trash-actions"><button class="btn" type="button" id="restoreAll">전체 되살리기</button></div>`);
@@ -216,7 +338,7 @@
       const row = document.createElement("div");
       row.className = "trash-row";
       row.innerHTML = `<div><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-        <div class="meta"><span>[${esc(it.press)}]</span><span>–</span><time>${esc(it.date_label)}</time><span class="chip">${esc(name[it.section] || "")}</span></div></div>
+        <div class="meta"><span>[${esc(it.press)}]</span><span>–</span><time>${esc(it.date_label)}</time><span class="chip">${esc(name[it.section] || "")}</span>${it._repo ? `<span class="chip">저장소에 기록됨</span>` : ""}</div></div>
         <button class="btn" type="button">되살리기</button>`;
       row.querySelector("button").addEventListener("click", () => restoreItems([it.url]));
       box.append(row);
@@ -323,7 +445,7 @@
       }
       for (const it of list) {
         html += `<p style="margin:0 0 4px"><b><a href="${esc(it.url)}">${esc(it.title)}</a> [${esc(it.press)}] – ${esc(it.date_label)}</b></p>
-          <p style="margin:0 0 14px">${md(it.summary)}</p>`;
+          <p style="margin:0 0 14px">${md(it.summary).replace(/\n/g, "<br>")}</p>`;
         text += `${it.title} [${it.press}] – ${it.date_label}\n${it.url}\n${plain(it.summary)}\n\n`;
       }
     }
@@ -424,6 +546,7 @@
     $("#pickNone").addEventListener("click", () => { state.view.items.forEach(i => state.picked.delete(i.url)); savePicked(); render(); });
     $("#copyBtn").addEventListener("click", copyMail);
     $("#trashBtn").addEventListener("click", () => { state.trash = !state.trash; render(); });
+    $("#tokenBtn").addEventListener("click", setupToken);
     setMode("day");
     render();
   }
