@@ -727,8 +727,21 @@ _BOLD_RE = re.compile(r"\*\*(.+?)\*\*", re.S)
 _END_RE = re.compile(r"다\.(?=[\s”’]|$)")
 
 
+_HTML_BOLD_RE = re.compile(r"</?\s*(?:strong|b)\s*>", re.I)
+_HTML_TAG_RE = re.compile(r"</?[A-Za-z][^<>]{0,40}>")
+
+
+def strip_html_tags(summary: str) -> str:
+    """AI가 요약에 섞어 쓴 HTML 태그(<strong> 등)를 없앤다. 굵게 태그는 **로 바꿔 한 번만 남긴다."""
+    s = _HTML_BOLD_RE.sub("**", summary or "")
+    s = _HTML_TAG_RE.sub("", s)
+    s = re.sub(r"\*{4}(.+?)\*{4}", r"**\1**", s, flags=re.S)
+    return s.replace("****", "")
+
+
 def ensure_one_bold(summary: str) -> str:
     """요약에 가장 중요한 문장 1개만 **굵게** 되도록 정리한다. 여러 개면 첫 번째만 남기고, 없으면 핵심 문장을 골라 굵게 한다."""
+    summary = strip_html_tags(summary)
     spans = list(_BOLD_RE.finditer(summary))
     if len(spans) == 1:
         return summary
