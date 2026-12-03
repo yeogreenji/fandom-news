@@ -92,8 +92,8 @@ groups:
       - q: 비디오 팟캐스트
       - q: 음악서비스
 
-  - name: AI 음악 정책 (고객사 요청 중점)
-    section_hint: fandom_music
+  - name: 음악 저작권·AI 음악 제도 (고객사 요청 중점)
+    section_hint: ent_content
     snippet_check: true
     queries:
       - q: AI 음원
