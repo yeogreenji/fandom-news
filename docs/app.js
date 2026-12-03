@@ -27,7 +27,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const state = {
     index: null, cache: {}, mode: "day", day: null, from: null, to: null,
-    q: "", withHeader: true, picked: new Set(), tab: "news",
+    q: "", withHeader: true, picked: new Set(), tab: "news", removed: {}, trash: false,
   };
 
   // ── 저장(개인 브라우저 편의 기능) ──────────────
@@ -37,6 +37,13 @@
   };
   state.picked = new Set(store.get("picked", []));
   state.withHeader = store.get("withHeader", true);
+  // 삭제(숨김)한 기사: 이 브라우저에만 저장되며 원본 데이터는 바뀌지 않음. url → 삭제 당시 정보
+  state.removed = store.get("removed", {});
+  function saveRemoved() {
+    const rows = Object.entries(state.removed).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+    state.removed = Object.fromEntries(rows.slice(-500));   // 너무 쌓이지 않게 최근 500건
+    store.set("removed", state.removed);
+  }
 
   // ── 데이터 ───────────────────────────────────
   async function loadIndex() {
@@ -105,15 +112,18 @@
       if (seen.has(it.url)) continue;
       seen.add(it.url); items.push(it);
     }
-    items = items.filter(matchQ);
+    const removedRows = items.filter(i => state.removed[i.url]);
+    items = items.filter(i => !state.removed[i.url]).filter(matchQ);
     const excluded = days.flatMap(d => d.excluded || []);
     const { rest, series } = splitSeries(items);
-    state.view = { rest, series, items, excluded, dates };
+    state.view = { rest, series, items, excluded, dates, removedRows };
 
     renderRail();
     renderPeriod(dates);
     const main = $("#main");
     main.innerHTML = "";
+    updateTrashBtn();
+    if (state.trash) { main.append(renderTrash(removedRows)); updateCopy(); return; }
     if (state.tab === "excluded") { main.append(renderExcluded(excluded)); updateCopy(); return; }
 
     for (const [key, en, ko] of SECTIONS) {
@@ -146,7 +156,10 @@
         const allPicked = s.items.every(i => state.picked.has(i.url));
         box.innerHTML = `<input type="checkbox" id="pk-series-${esc(s.name)}" aria-label="시리즈 선택" ${allPicked ? "checked" : ""}>
           <div><h3>${esc(s.press)} 시리즈 기획 · ${esc(s.name)}</h3>
-          <ol>${s.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></li>`).join("")}</ol></div>`;
+          <ol>${s.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a> <button class="del" type="button" data-url="${esc(i.url)}" title="이 기사를 목록에서 삭제">삭제</button></li>`).join("")}</ol></div>`;
+        box.querySelectorAll(".del").forEach(b => b.addEventListener("click", () => {
+          const it = s.items.find(i => i.url === b.dataset.url); if (it) removeItem(it);
+        }));
         box.querySelector("input").addEventListener("change", e => {
           s.items.forEach(i => e.target.checked ? state.picked.add(i.url) : state.picked.delete(i.url));
           savePicked(); box.classList.toggle("picked", e.target.checked); updateCopy();
@@ -167,7 +180,7 @@
       <input type="checkbox" id="pk-${esc(it.id)}" aria-label="메일에 넣기" ${state.picked.has(it.url) ? "checked" : ""}>
       <div>
         <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
-        <div class="meta"><span>[${esc(it.press)}]</span><span>–</span><time>${esc(it.date_label)}</time>${tags}</div>
+        <div class="meta"><span>[${esc(it.press)}]</span><span>–</span><time>${esc(it.date_label)}</time>${tags}<button class="del" type="button" title="이 기사를 목록에서 삭제">삭제</button></div>
         <p class="sum">${md(it.summary)}</p>
         ${REVIEW && it.reason ? `<p class="why">판정: ${esc(it.reason)} · 중요도 ${it.importance}</p>` : ""}
       </div>`;
@@ -176,7 +189,45 @@
       el.classList.toggle("picked", e.target.checked);
       savePicked(); updateCopy();
     });
+    el.querySelector(".del").addEventListener("click", () => removeItem(it));
     return el;
+  }
+
+  function removeItem(it) {
+    state.removed[it.url] = { title: it.title, press: it.press, date_label: it.date_label, section: it.section, ts: Date.now() };
+    state.picked.delete(it.url);
+    saveRemoved(); savePicked();
+    render();
+    toast(`삭제했습니다: ${it.title.length > 28 ? it.title.slice(0, 28) + "…" : it.title}`, "되살리기", () => restoreItems([it.url]));
+  }
+  function restoreItems(urls) {
+    urls.forEach(u => { delete state.removed[u]; });
+    saveRemoved(); render();
+    toast(urls.length === 1 ? "되살렸습니다." : `${urls.length}건 되살렸습니다.`);
+  }
+  function renderTrash(rows) {
+    const box = document.createElement("section");
+    box.className = "sec trash";
+    box.innerHTML = `<header><h2>삭제한 기사</h2><span class="ko">이 브라우저에서만 숨겨진 기사 · 되살리면 목록에 다시 나타납니다</span><span class="count">${rows.length}건</span></header>`;
+    if (!rows.length) { box.insertAdjacentHTML("beforeend", `<p class="empty">이 기간에 삭제한 기사가 없습니다.</p>`); return box; }
+    const name = Object.fromEntries(SECTIONS.map(([k, , ko]) => [k, ko]));
+    box.insertAdjacentHTML("beforeend", `<div class="trash-actions"><button class="btn" type="button" id="restoreAll">전체 되살리기</button></div>`);
+    for (const it of rows) {
+      const row = document.createElement("div");
+      row.className = "trash-row";
+      row.innerHTML = `<div><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+        <div class="meta"><span>[${esc(it.press)}]</span><span>–</span><time>${esc(it.date_label)}</time><span class="chip">${esc(name[it.section] || "")}</span></div></div>
+        <button class="btn" type="button">되살리기</button>`;
+      row.querySelector("button").addEventListener("click", () => restoreItems([it.url]));
+      box.append(row);
+    }
+    box.querySelector("#restoreAll").addEventListener("click", () => restoreItems(rows.map(r => r.url)));
+    return box;
+  }
+  function updateTrashBtn() {
+    const b = $("#trashBtn"), n = state.view.removedRows.length;
+    b.hidden = !n && !state.trash;
+    b.textContent = state.trash ? "← 클리핑으로 돌아가기" : `삭제한 기사 ${n}건`;
   }
 
   function renderExcluded(rows) {
@@ -200,7 +251,7 @@
     ul.innerHTML = "";
     for (const d of state.index.dates.slice(0, 30)) {
       const li = document.createElement("li");
-      const n = state.cache[d] ? state.cache[d].items.length : "";
+      const n = state.cache[d] ? state.cache[d].items.filter(i => !state.removed[i.url]).length : "";
       const cur = state.mode === "day" ? d === state.day : (d >= state.from && d <= state.to);
       li.innerHTML = `<button type="button" ${cur ? 'aria-current="true"' : ""}><span>${d.slice(5).replace("-", ".")} (${shortDow(d)})</span><span class="n">${n}</span></button>`;
       li.firstElementChild.addEventListener("click", () => { setMode("day"); state.day = d; render(); });
@@ -319,10 +370,17 @@
   }
 
   let toastTimer;
-  function toast(msg) {
-    let t = $("#toast");
-    t.textContent = msg; t.hidden = false;
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+  function toast(msg, actionLabel, onAction) {
+    const t = $("#toast");
+    t.textContent = msg;
+    if (actionLabel) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "toast-act"; b.textContent = actionLabel;
+      b.addEventListener("click", () => { t.hidden = true; clearTimeout(toastTimer); onAction(); });
+      t.append(b);
+    }
+    t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, actionLabel ? 6000 : 2600);
   }
 
   // ── 시작 ─────────────────────────────────────
@@ -365,6 +423,7 @@
     $("#pickAll").addEventListener("click", () => { state.view.items.forEach(i => state.picked.add(i.url)); savePicked(); render(); });
     $("#pickNone").addEventListener("click", () => { state.view.items.forEach(i => state.picked.delete(i.url)); savePicked(); render(); });
     $("#copyBtn").addEventListener("click", copyMail);
+    $("#trashBtn").addEventListener("click", () => { state.trash = !state.trash; render(); });
     setMode("day");
     render();
   }
