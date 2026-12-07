@@ -63,6 +63,28 @@
  },
  "items": [
   {
+   "id": "8ac8875b9973",
+   "title": "마크, 'WINDMILL' 플로 팬 응원 이벤트",
+   "url": "https://www.slist.kr/news/articleView.html?idxno=787641",
+   "press": "싱글리스트",
+   "pub_date": "2026-12-07T00:00:00+09:00",
+   "date_label": "26.12.07",
+   "section": "own",
+   "subsection": "own",
+   "importance": 5,
+   "kind": "news",
+   "must_include": false,
+   "summary": "가수 마크가 독립 이후 첫 정규앨범을 선보이는 가운데 음악 플랫폼 플로가 팬들을 위한 특별한 이벤트를 마련했다. **드림어스컴퍼니의 플로는 마크의 정규 1집 'WINDMILL' 발매를 기념해 응원하기 플레이리스트를 운영하고 팬들을 위해 응원권 1만 개를 제공한다.** 'WINDMILL'은 마크가 지난 10년간의 활동을 돌아보며 음악과 삶, 꿈에 대한 생각을 풀어낸 앨범으로, 얼터너티브 팝과 R&B를 바탕으로 우정과 사랑, 신앙, 성장 등 다양한 주제를 담았다. 타이틀곡 'What's your dream?, Don't have one'은 친구가 건넨 질문에서 출발해 실제 대화 형식의 가사와 역동적인 사운드로 새로운 출발을 앞둔 고민과 변화를 표현했다. 이용자들은 플로와 마크의 공식 SNS에 공개되는 링크를 통해 플레이리스트에 접속한 뒤 응원권으로 신곡을 감상하고 댓글을 남길 수 있다. 드림어스컴퍼니는 마크의 솔직한 이야기를 팬들과 나눌 수 있도록 행사를 준비했다고 전했다.",
+   "reason": "드림어스컴퍼니 플로 팬 응원 이벤트 보도자료",
+   "tags": [
+    "자사 보도자료 추정",
+    "수동 추가"
+   ],
+   "series": null,
+   "lang": "ko",
+   "cluster_size": 1
+  },
+  {
    "id": "cc06253b4d77",
    "title": "비마이프렌즈, 수출 10배 성장…‘700만달러 수출의 탑’",
    "url": "https://www.edaily.co.kr/News/Read?newsId=01512086645676224&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
@@ -1903,15 +1925,6 @@
    "section": "own",
    "stage": "중복",
    "reason": "같은 사안: 할리우드서 '케데헌' 팝업 행사…캐릭터 액세서리·포토존 마련"
-  },
-  {
-   "title": "마크, 'WINDMILL' 플로 팬 응원 이벤트",
-   "url": "https://www.slist.kr/news/articleView.html?idxno=787641",
-   "press": "싱글리스트",
-   "pub_date": "2026-12-07T08:06:00+09:00",
-   "section": "own",
-   "stage": "중복",
-   "reason": "같은 사안: 엑소 카이·세훈, 유닛 데뷔 응원 이벤트"
   },
   {
    "title": "AI 에이전트 시대 SaaS 과금 공식 변화…세일즈포스·스노우플레이크 다른 해법",
