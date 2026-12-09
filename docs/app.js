@@ -106,7 +106,8 @@
     const groups = {};
     for (const it of items) if (it.series) (groups[it.series.name] ||= []).push(it);
     const series = Object.entries(groups).filter(([, v]) => v.length >= 2)
-      .map(([name, v]) => ({ name, press: v[0].press, items: v.sort((a, b) => a.series.no - b.series.no) }));
+      .map(([name, v]) => { const presses = [...new Set(v.map(i => i.press))];
+        return { name, press: presses.join("·"), mixed: presses.length > 1, items: v.sort((a, b) => a.series.no - b.series.no) }; });
     const inSeries = new Set(series.flatMap(s => s.items.map(i => i.url)));
     return { rest: items.filter(i => !inSeries.has(i.url)), series };
   }
@@ -178,7 +179,7 @@
         const allPicked = s.items.every(i => state.picked.has(i.url));
         box.innerHTML = `<input type="checkbox" id="pk-series-${esc(s.name)}" aria-label="시리즈 선택" ${allPicked ? "checked" : ""}>
           <div><h3>${esc(s.press)} 시리즈 기획 · ${esc(s.name)}</h3>
-          <ol>${s.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a> <button class="del" type="button" data-url="${esc(i.url)}" title="이 기사를 목록에서 삭제">삭제</button></li>`).join("")}</ol></div>`;
+          <ol>${s.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>${s.mixed ? ` [${esc(i.press)}]` : ""} <button class="del" type="button" data-url="${esc(i.url)}" title="이 기사를 목록에서 삭제">삭제</button></li>`).join("")}</ol></div>`;
         box.querySelectorAll(".del").forEach(b => b.addEventListener("click", () => {
           const it = s.items.find(i => i.url === b.dataset.url); if (it) removeItem(it);
         }));
@@ -456,8 +457,8 @@
       }
       for (const s of p.series) {
         html += `<p style="margin:0 0 4px">${esc(s.press)} 시리즈 기획</p><p style="margin:0">` +
-          s.items.map(i => `<a href="${esc(i.url)}">${esc(i.title)}</a>`).join("<br>") + `</p><p class="MsoNormal" style="margin:0"><o:p>&nbsp;</o:p></p>`;
-        text += `${s.press} 시리즈 기획\n` + s.items.map(i => `${i.title} ${i.url}`).join("\n") + "\n\n";
+          s.items.map(i => `<a href="${esc(i.url)}">${esc(i.title)}</a>${s.mixed ? ` [${esc(i.press)}]` : ""}`).join("<br>") + `</p><p class="MsoNormal" style="margin:0"><o:p>&nbsp;</o:p></p>`;
+        text += `${s.press} 시리즈 기획\n` + s.items.map(i => `${i.title}${s.mixed ? ` [${i.press}]` : ""} ${i.url}`).join("\n") + "\n\n";
       }
     }
     return { html: html + "</div>", text: text.trim() };
