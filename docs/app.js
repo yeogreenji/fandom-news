@@ -445,7 +445,7 @@
       }
       for (const it of list) {
         html += `<p style="margin:0 0 4px"><b><a href="${esc(it.url)}">${esc(it.title)}</a> [${esc(it.press)}] – ${esc(it.date_label)}</b></p>
-          <p style="margin:0">${md(it.summary).replace(/\n/g, "<br>")}</p><p style="margin:0">&nbsp;</p>`;
+          <p style="margin:0">${md(it.summary).replace(/\n/g, "<br>")}</p><p class="MsoNormal" style="margin:0"><o:p>&nbsp;</o:p></p>`;
         text += `${it.title} [${it.press}] – ${it.date_label}\n${it.url}\n${plain(it.summary)}\n\n`;
       }
     }
@@ -456,7 +456,7 @@
       }
       for (const s of p.series) {
         html += `<p style="margin:0 0 4px">${esc(s.press)} 시리즈 기획</p><p style="margin:0">` +
-          s.items.map(i => `<a href="${esc(i.url)}">${esc(i.title)}</a>`).join("<br>") + `</p><p style="margin:0">&nbsp;</p>`;
+          s.items.map(i => `<a href="${esc(i.url)}">${esc(i.title)}</a>`).join("<br>") + `</p><p class="MsoNormal" style="margin:0"><o:p>&nbsp;</o:p></p>`;
         text += `${s.press} 시리즈 기획\n` + s.items.map(i => `${i.title} ${i.url}`).join("\n") + "\n\n";
       }
     }
