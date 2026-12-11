@@ -67,18 +67,19 @@ review_batch_size: 6
 review_workers: 3
 
 # ── 게재 건수 ───────────────────────────────────
+# (2026-12-11 사용자 요청으로 false: 하루 100건 넘게 올라오는 문제 → 상한 적용)
 # soft_cap: true면 게재 건수에 상한을 두지 않는다. 기준(관련성·중요도 min_importance)을 통과한 기사는 모두 싣는다.
 #   건수보다 정확도와 누락 방지가 우선. false로 바꾸면 아래 cap 값이 하드 상한으로 돌아간다.
-soft_cap: true
+soft_cap: false
 # 아래 cap은 soft_cap이 켜져 있어도 '본문 검토 분량'(검토 건수 = cap x review_ratio)의 기준으로 쓰인다.
 # 묶인 일수에 따라 올라감: 1일 30 / 2일 40 / 3일(월요일) 50 / 4일 60 / 5일 이상 70
-cap_base: 30
+cap_base: 35
 cap_per_extra_day: 10
-cap_max: 70
+cap_max: 60
 # 상한은 '최대치'일 뿐 채우지 않음. 중요도가 이 값 미만이면 싣지 않음(1~5)
 min_importance: 3
 # 상한을 넘겨도 싣는 기사(꼭 실어야 할 기사 + 중요도 5) 최대 추가 건수
-must_include_overflow: 10
+must_include_overflow: 5
 # 검토 한도에 걸렸어도 1차 중요도 4 이상이면 본문 검토까지 보내는 최대 건수 (0 = 끄기)
 priority_review_max: 30
 # 대표 기사가 검토되지 않은 '같은 사안' 기사를 대신 검토하는 최대 묶음 수
