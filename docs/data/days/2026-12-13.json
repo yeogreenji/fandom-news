@@ -1,48 +1,46 @@
 {
  "date": "2026-12-13",
- "generated_at": "2026-12-13T03:25+09:00",
+ "generated_at": "2026-12-13T09:10+09:00",
  "window": {
   "from": "2026-12-12T09:10+09:00",
-  "to": "2026-12-13T03:25+09:00"
+  "to": "2026-12-13T09:10+09:00"
  },
  "cap": 35,
  "stats": {
-  "raw": 1188,
-  "rule_dropped": 12,
-  "snippet_dropped": 144,
-  "collect_sec": 180,
-  "unique": 569,
-  "new": 30,
-  "clusters": 30,
-  "triage_candidates": 30,
+  "raw": 1486,
+  "rule_dropped": 11,
+  "snippet_dropped": 187,
+  "collect_sec": 184,
+  "unique": 703,
+  "new": 174,
+  "clusters": 169,
+  "triage_candidates": 150,
   "own_protected": 0,
-  "triage_sec": 4,
+  "triage_sec": 19,
   "own_rescued": 0,
   "watch_rescued": 0,
   "own_promoted": 0,
-  "summary_fixed": 7,
-  "summary_trimmed": 3,
+  "summary_fixed": 24,
+  "summary_trimmed": 17,
   "unsupported_removed": 6,
   "summary_thin_dropped": 0,
-  "ai_sec": 114,
-  "repeat_suspects": 0,
+  "ai_sec": 172,
+  "repeat_suspects": 1,
   "repeat_dropped": 0,
   "same_day_dropped": 0,
   "kept": 35
  },
  "ai": {
-  "calls": 14,
-  "ok": 10,
+  "calls": 25,
+  "ok": 23,
   "parse_fail": 0,
   "rate_wait": 0,
   "quota_day": 2,
   "errors": [
-   "503 서버 오류",
-   "503 서버 오류",
    "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
    "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t"
   ],
-  "seconds": 111,
+  "seconds": 105,
   "exhausted": [
    "gemini-flash-latest",
    "gemini-flash-latest"
@@ -2019,6 +2017,366 @@
    "url": "https://www.wikitree.co.kr/articles/1182746",
    "press": "위키트리",
    "pub_date": "2026-12-13T01:40:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "젠틀몬스터, 구글·삼성 손잡고 AI 아이웨어 출시…국내 판매 확대",
+   "url": "https://www.thepublic.kr/news/articleView.html?idxno=331118",
+   "press": "더퍼블릭",
+   "pub_date": "2026-12-13T09:04:00+09:00",
+   "stage": "2차",
+   "reason": "스마트 안경 등 하드웨어 출시 기사로 제외",
+   "section": "ai_tech"
+  },
+  {
+   "title": "대기업 줄줄이 뚫렸다…AI가 바꾸는 해킹의 경제학",
+   "url": "https://www.betanews.net/article/view/beta202612130001",
+   "press": "베타뉴스",
+   "pub_date": "2026-12-13T09:10:00+09:00",
+   "stage": "2차",
+   "reason": "일반 기업 보안 사고 및 해킹 트렌드",
+   "section": "ai_tech"
+  },
+  {
+   "title": "AI 음악 1위에 연예계도 갑론을박…‘노력 도둑질’ vs ‘기술 발전’",
+   "url": "https://www.segye.com/newsView/20261209514312?OutUrl=naver",
+   "press": "세계일보",
+   "pub_date": "2026-12-13T05:38:00+09:00",
+   "stage": "2차",
+   "reason": "AI 음악 순위 논란 및 아티스트 반응 단신",
+   "section": "ent_content"
+  },
+  {
+   "title": "대형주 쏠림 피하고 싶다면…여의도서 꼽은 중소형주 12선",
+   "url": "https://www.mk.co.kr/article/12232011",
+   "press": "매경이코노미",
+   "pub_date": "2026-12-13T09:01:00+09:00",
+   "stage": "2차",
+   "reason": "증권사 추천 종목 나열형 주식 기사",
+   "section": "ent_content"
+  },
+  {
+   "title": "오픈AI, AI기기 출시 내년으로 연기…中공급망관리 자회사 설립",
+   "url": "https://www.yna.co.kr/view/AKR20261213001600091?input=1195m",
+   "press": "연합뉴스",
+   "pub_date": "2026-12-13T03:58:00+09:00",
+   "stage": "2차",
+   "reason": "중복 기사",
+   "section": "ai_tech"
+  },
+  {
+   "title": "(이번주 법조 일정) 12월 14일~12월 18일",
+   "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=231030",
+   "press": "법률신문",
+   "pub_date": "2026-12-13T07:00:00+09:00",
+   "stage": "2차",
+   "reason": "법조계 주요 일정 및 세미나 나열로 엔터·팬덤 무관",
+   "section": "ai_tech"
+  },
+  {
+   "title": "오픈AI, 연내 AI 기기 출시 무산...\"애플 방해로 공급망 차질\" 주장",
+   "url": "https://www.livebiz.today/news/articleView.html?idxno=207548",
+   "press": "생생비즈플러스",
+   "pub_date": "2026-12-13T07:00:00+09:00",
+   "stage": "2차",
+   "reason": "중복 기사",
+   "section": "ai_tech"
+  },
+  {
+   "title": "[TF초점] AI 음악 저작권, 답이 보여도 '방법'이 없다",
+   "url": "https://news.tf.co.kr/read/entertain/2400067.htm",
+   "press": "더팩트",
+   "pub_date": "2026-12-13T09:01:00+09:00",
+   "section": "ent_content",
+   "stage": "중복",
+   "reason": "같은 사안: 이시하 음저협 회장 \"머무르 저작권료? 멜론에 머무르고 있어요\"[가요핫톡]"
+  },
+  {
+   "title": "내주 출시하는 ‘모두의 AI’…에이전트 범람 속 무사 안착할까",
+   "url": "https://www.ekn.kr/web/view.php?key=20261212026292361",
+   "press": "에너지경제신문",
+   "pub_date": "2026-12-13T06:00:00+09:00",
+   "section": "ai_tech",
+   "stage": "중복",
+   "reason": "같은 사안: 李대통령 “외산 의존 않는 ‘모두의 AI’, 함께 잘 키워가자”"
+  },
+  {
+   "title": "오픈AI, AI 하드웨어 기기 출시 연내 공개 무산…내년 연기",
+   "url": "https://www.newsis.com/view/NISX20261213_0003906554",
+   "press": "뉴시스",
+   "pub_date": "2026-12-13T06:44:00+09:00",
+   "section": "ai_tech",
+   "stage": "중복",
+   "reason": "같은 사안: 조니 아이브와 만든 오픈AI 디바이스 공개 미뤄져"
+  },
+  {
+   "title": "이용 이력 없어도 맞춤 추천…SKT, 국제 AI 학회 논문 발표",
+   "url": "https://www.newsis.com/view/NISX20261213_0003906600",
+   "press": "뉴시스",
+   "pub_date": "2026-12-13T09:04:00+09:00",
+   "section": "ai_tech",
+   "stage": "중복",
+   "reason": "같은 사안: SKT, 세계적 AI 학회서 잇단 연구 성과…초개인화 추천 기술 경쟁력 입증"
+  },
+  {
+   "title": "AI가 고르고, 사람이 결제한다⋯AWS, 쇼핑 에이전트 기능 선보여",
+   "url": "http://www.inews24.com/view/2036582",
+   "press": "아이뉴스24",
+   "pub_date": "2026-12-13T06:00:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "메타 ‘뮤즈’ 韓 상륙했지만…‘혁신’ 체감 못하는 이유는",
+   "url": "https://www.dt.co.kr/article/12100261?ref=naver",
+   "press": "디지털타임스",
+   "pub_date": "2026-12-13T05:39:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "버려질 뻔한 구형 갤럭시, AI 도움 받아 리눅스 컴퓨터로 변신",
+   "url": "https://www.kpinews.kr/newsView/1065562112017382",
+   "press": "KPI뉴스",
+   "pub_date": "2026-12-13T06:38:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "구글 AI 판별기, 사진·영상 편집 이력까지 읽는다",
+   "url": "https://zdnet.co.kr/view/?no=20261213064808",
+   "press": "지디넷코리아",
+   "pub_date": "2026-12-13T06:49:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "오픈AI, 수학 난제 증명 논문 12편 공개…앤트로픽과 다른 해법 제시",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218380",
+   "press": "AI타임스",
+   "pub_date": "2026-12-13T08:02:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "메일 회신·계약서 검토도 ‘AI 팀’으로…한컴 ‘노마디안’, 15일 美 베타 출격",
+   "url": "https://www.thepublic.kr/news/articleView.html?idxno=331162",
+   "press": "더퍼블릭",
+   "pub_date": "2026-12-13T09:06:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "노인은 노인을 돌보고 청년은 AI가 대신하고",
+   "url": "https://www.thescoop.co.kr/news/articleView.html?idxno=312640",
+   "press": "더스쿠프",
+   "pub_date": "2026-12-13T04:07:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "딥시크, 연매출 250배인 2500억 달러 몸값으로 상하이 증시 상장 추진",
+   "url": "https://www.wikitree.co.kr/articles/1182754",
+   "press": "위키트리",
+   "pub_date": "2026-12-13T05:28:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "AI 투자 열풍에 日 유니콘 19개로 최다… “거품 붕괴·전력난 경고음도”",
+   "url": "https://www.g-enews.com/view.php?ud=2026121222030694190c8c1c064d_1",
+   "press": "글로벌이코노믹",
+   "pub_date": "2026-12-13T06:46:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "[인간 없는 클릭③] AI가 누르고 인간은 책임진다?…제도의 빈틈",
+   "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734456",
+   "press": "EBN",
+   "pub_date": "2026-12-13T07:00:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "앤트로픽, 상장 한 달 만에 나스닥100 편입...코어위브 제외",
+   "url": "https://zdnet.co.kr/view/?no=20261213075026",
+   "press": "지디넷코리아",
+   "pub_date": "2026-12-13T07:51:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "美 의회, 中 AI 다운로드 시 ‘신원 확인’ 의무화… 中 AI 업계 강력 반발",
+   "url": "https://www.g-enews.com/view.php?ud=2026121221452542450c8c1c064d_1",
+   "press": "글로벌이코노믹",
+   "pub_date": "2026-12-13T06:16:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "\"보안 전문가도 속을 뻔했다\"... AI가 바꾼 피싱의 세계",
+   "url": "https://zdnet.co.kr/view/?no=20261211192950",
+   "press": "지디넷코리아",
+   "pub_date": "2026-12-13T08:00:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "[포커스] 피클·뮤즈·닷츠, AI 비서로 티켓팅 해 봤다",
+   "url": "https://www.startuptoday.co.kr/news/articleView.html?idxno=821724",
+   "press": "오늘경제",
+   "pub_date": "2026-12-13T08:00:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "\"AI로 퀵서비스 시장 공략...피클 같은 AI 에이전트도 적극 지원\"",
+   "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722134",
+   "press": "디지털투데이",
+   "pub_date": "2026-12-13T08:12:00+09:00",
+   "section": "ai_tech",
+   "stage": "2차",
+   "reason": "섹션 한도 초과"
+  },
+  {
+   "title": "타임이 택한 'AI의 예언자' 아모데이, 왜 트럼프와 맞섰나",
+   "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=113973",
+   "press": "게임톡",
+   "pub_date": "2026-12-13T03:56:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 4)"
+  },
+  {
+   "title": "李대통령 “외산 의존 않는 ‘모두의 AI’, 함께 잘 키워가자”",
+   "url": "https://www.dt.co.kr/article/12100253?ref=naver",
+   "press": "디지털타임스",
+   "pub_date": "2026-12-13T05:20:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 4)"
+  },
+  {
+   "title": "24시간 자율작업·중국급 가성비…3주만에 내놓은 GPT-6.3 ‘충격성능’",
+   "url": "https://www.mk.co.kr/article/12232745",
+   "press": "매일경제",
+   "pub_date": "2026-12-13T07:14:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 4)"
+  },
+  {
+   "title": "위기의 오픈AI, ‘GPT-6.3 아스트라’로 돌파구 마련할까",
+   "url": "https://www.dt.co.kr/article/12100264?ref=naver",
+   "press": "디지털타임스",
+   "pub_date": "2026-12-13T07:55:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 4)"
+  },
+  {
+   "title": "후원 매출 줄어든 SOOP…버추얼 IP로 수익원 넓힌다",
+   "url": "https://economist.co.kr/article/view/ecn202612090047",
+   "press": "이코노미스트",
+   "pub_date": "2026-12-13T09:01:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 4)"
+  },
+  {
+   "title": "\"검색해서 사는 시대 끝나나\"…SNS 영상 속 상품, AI가 찾아주고 바로 판다",
+   "url": "https://www.newsis.com/view/NISX20261211_0003905983",
+   "press": "뉴시스",
+   "pub_date": "2026-12-13T06:00:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "[취재여담] AI 비서에 증권가도 난색…\"고객님, 직접 상담하세요\"",
+   "url": "https://biz.sbs.co.kr/article_hub/20000352240?division=NAVER",
+   "press": "SBS",
+   "pub_date": "2026-12-13T06:00:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "‘머무르의 시대’가 열리다[IT 칼럼]",
+   "url": "https://weekly.khan.co.kr/article/202612130600021",
+   "press": "경향신문",
+   "pub_date": "2026-12-13T06:01:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "'집토끼 지켜라' vs '올라타자'…유통가, AI 비서에 엇갈린 셈법",
+   "url": "https://www.yna.co.kr/view/AKR20261211177300030?input=1195m",
+   "press": "연합뉴스",
+   "pub_date": "2026-12-13T06:03:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "[단독] 카페24, 페이코 간편결제 신규 신청 중단…NHN페이코 유출 여파",
+   "url": "https://www.news1.kr/industry/sb-founded/6384310",
+   "press": "뉴스1",
+   "pub_date": "2026-12-13T06:40:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "조니 아이브와 만든 오픈AI 디바이스 공개 미뤄져",
+   "url": "https://zdnet.co.kr/view/?no=20261213064011",
+   "press": "지디넷코리아",
+   "pub_date": "2026-12-13T06:41:00+09:00",
+   "section": "ai_tech",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "유튜브서 대학로로…‘짧은대본’, 연극 시장서도 통한 티켓 파워",
+   "url": "https://www.sportsworldi.com/newsView/20261212505757",
+   "press": "스포츠월드",
+   "pub_date": "2026-12-13T07:02:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "AI가 대신 쇼핑하는 시대…유통가, 고객 접점 확보 경쟁",
+   "url": "https://www.sentv.co.kr/article/view/sentv202612110113",
+   "press": "서울경제TV",
+   "pub_date": "2026-12-13T08:02:00+09:00",
+   "section": "ent_content",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "SKT, 세계적 AI 학회서 잇단 연구 성과…초개인화 추천 기술 경쟁력 입증",
+   "url": "https://www.itdaily.kr/news/articleView.html?idxno=243641",
+   "press": "아이티데일리",
+   "pub_date": "2026-12-13T08:52:00+09:00",
    "section": "ai_tech",
    "stage": "선별",
    "reason": "게재 상한 35건 (중요도 3)"
