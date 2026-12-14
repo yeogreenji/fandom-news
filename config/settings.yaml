@@ -114,7 +114,7 @@ section_caps:
   own: 0
   fandom_music: 0
   ent_content: 0
-  ai_tech: 8
+  ai_tech: 5
 
 # 본문에서 AI에게 보낼 최대 글자 수
 max_body_chars: 4500

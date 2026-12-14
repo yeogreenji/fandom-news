@@ -1156,6 +1156,20 @@ def main(argv=None):
     slots = len(new) if cfg.get("soft_cap", True) else max(0, cap - len(prev["items"]))
     new.sort(key=lambda r: (-r["importance"], 0 if r.get("must_include") else 1,
                             0 if r["section"] == "own" else 1, r["pub_date"]))
+    # 섹션별 하루 한도(AI & Tech 등)는 같은 날 앞선 실행분까지 합산해서 적용한다
+    sec_used = {}
+    for r in prev["items"]:
+        sec_used[r["section"]] = sec_used.get(r["section"], 0) + 1
+    capped_new = []
+    for r in new:
+        lim = cfg.get("section_caps", {}).get(r["section"], 0)
+        if lim and sec_used.get(r["section"], 0) >= lim:
+            excluded.append({**{k: r[k] for k in ("title", "url", "press", "pub_date", "section")},
+                             "stage": "2차", "reason": "섹션 한도 초과(하루 누적)"})
+            continue
+        sec_used[r["section"]] = sec_used.get(r["section"], 0) + 1
+        capped_new.append(r)
+    new = capped_new
     take, rest = new[:slots], new[slots:]
     # 상한을 넘겨도 '꼭 실어야 할' 기사는 추가(최대 must_include_overflow건)
     already_over = sum(1 for r in prev["items"] if "상한 초과 게재" in r.get("tags", []))
