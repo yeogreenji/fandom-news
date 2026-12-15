@@ -28,7 +28,7 @@
   "repeat_suspects": 3,
   "repeat_dropped": 0,
   "same_day_dropped": 0,
-  "kept": 14
+  "kept": 15
  },
  "ai": {
   "calls": 28,
@@ -63,6 +63,27 @@
    "reason": "비마이프렌즈 비스테이지 어워즈 결승전 진행",
    "tags": [
     "자사 보도자료 추정"
+   ],
+   "series": null,
+   "lang": "ko",
+   "cluster_size": 1
+  },
+  {
+   "id": "36629c8a9c6c",
+   "title": "드림어스컴퍼니 17.27% 상승…팬 플랫폼에 에버글로우·윤현제 합류",
+   "url": "https://www.job-post.co.kr/news/articleView.html?idxno=244758",
+   "press": "잡포스트(JOBPOST)",
+   "pub_date": "2026-12-11T15:58:00+09:00",
+   "date_label": "26.12.11",
+   "section": "own",
+   "subsection": "own",
+   "importance": 5,
+   "kind": "news",
+   "must_include": false,
+   "summary": "드림어스컴퍼니는 11일 코스닥 시장에서 전 거래일 대비 645원(17.27%) 상승한 4,380원에 정규장 거래를 마감했다. 장중 저가는 3,705원, 고가는 4,855원을 기록했다. 드림어스컴퍼니는 음악 스트리밍 서비스 플로(FLO)를 운영하고 있으며, 분기보고서에 따르면 SK텔레콤에 FLO 이용권을 제공하고 용역 대가로 수수료를 받는 약정을 체결하고 있다. **회사는 이달 1일 자체 팬 플랫폼 ‘플로집’에 그룹 에버글로우와 배우 윤현제의 전용 채널을 개설했다.** 음원 서비스의 수익성은 구독 매출과 음원 사용료, 제휴 계약에 따른 정산 비용의 영향을 받으며, 플로의 구독 및 제휴 수입과 플로집의 유료 서비스 이용은 각각 음악 스트리밍과 팬 플랫폼의 사업 성과를 나타내는 핵심 지표다.",
+   "reason": "드림어스 플로집 IP 합류 및 사업 설명",
+   "tags": [
+    "담당자 복구"
    ],
    "series": null,
    "lang": "ko",
@@ -3677,15 +3698,6 @@
    "section": "ai_tech",
    "stage": "선별",
    "reason": "게재 상한 35건 (중요도 3)"
-  },
-  {
-   "title": "드림어스컴퍼니 17.27% 상승…팬 플랫폼에 에버글로우·윤현제 합류",
-   "url": "https://www.job-post.co.kr/news/articleView.html?idxno=244758",
-   "press": "잡포스트(JOBPOST)",
-   "pub_date": "2026-12-11T15:58:00+09:00",
-   "section": "own",
-   "stage": "담당자",
-   "reason": "담당자 제외: 자사 증권 기사(주가 위주)"
   },
   {
    "title": "크래프톤, 이스탄불서 ‘펍지 유나이티드 2026’ 개막···PC·모바일 세계 챔피언 가린다",
