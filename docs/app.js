@@ -424,6 +424,8 @@
     const b = $("#copyBtn");
     b.disabled = n === 0;
     b.textContent = n ? `선택 ${n}건 메일 형식으로 복사` : "기사를 체크하면 복사할 수 있어요";
+    const w = $("#wordBtn");
+    if (w) { w.disabled = n === 0; w.textContent = n ? `선택 ${n}건 워드로 내보내기` : "워드로 내보내기"; }
   }
 
   function buildMail() {
@@ -462,6 +464,25 @@
       }
     }
     return { html: html + "</div>", text: text.trim() };
+  }
+
+
+  // 체크한 기사를 워드 파일(.doc)로 저장. 메일 복사와 같은 양식(머리말·섹션명 포함 여부도 같은 체크박스를 따름)
+  function exportWord() {
+    const { html } = buildMail();
+    const dates = state.view.dates;
+    const s = dates[dates.length - 1], e = dates[0];
+    const name = "Fandom_Music_IP_Trend_News_" + (s === e ? e : s + "_" + e).replace(/-/g, "") + ".doc";
+    const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>${esc(name)}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>@page{size:A4;margin:2.2cm 2cm}body{font-family:'맑은 고딕','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.6}a{color:#0563c1}</style>
+</head><body>${html}</body></html>`;
+    const blob = new Blob(["\ufeff", doc], { type: "application/msword" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
   async function copyMail() {
@@ -546,6 +567,7 @@
     $("#pickAll").addEventListener("click", () => { state.view.items.forEach(i => state.picked.add(i.url)); savePicked(); render(); });
     $("#pickNone").addEventListener("click", () => { state.view.items.forEach(i => state.picked.delete(i.url)); savePicked(); render(); });
     $("#copyBtn").addEventListener("click", copyMail);
+    $("#wordBtn")?.addEventListener("click", exportWord);
     $("#trashBtn").addEventListener("click", () => { state.trash = !state.trash; render(); });
     $("#tokenBtn").addEventListener("click", setupToken);
     setMode("day");
