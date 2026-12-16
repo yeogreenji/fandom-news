@@ -1,75 +1,53 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T08:19+09:00",
+ "generated_at": "2026-12-16T09:10+09:00",
  "window": {
   "from": "2026-12-15T09:10+09:00",
-  "to": "2026-12-16T08:19+09:00"
+  "to": "2026-12-16T09:10+09:00"
  },
  "cap": 35,
  "stats": {
-  "raw": 4676,
+  "raw": 4840,
   "rule_dropped": 33,
-  "snippet_dropped": 717,
-  "collect_sec": 176,
-  "unique": 2001,
-  "new": 939,
-  "clusters": 924,
-  "triage_candidates": 336,
-  "own_protected": 0,
-  "triage_sec": 282,
-  "overflow_review": 24,
-  "own_rescued": 0,
-  "watch_rescued": 0,
+  "snippet_dropped": 743,
+  "collect_sec": 213,
+  "unique": 2078,
+  "new": 731,
+  "clusters": 708,
+  "triage_candidates": 221,
+  "own_protected": 1,
+  "triage_sec": 173,
   "own_promoted": 0,
-  "summary_fixed": 51,
-  "summary_trimmed": 16,
-  "unsupported_removed": 13,
+  "summary_trimmed": 0,
+  "unsupported_removed": 0,
   "summary_thin_dropped": 0,
-  "ai_sec": 702,
-  "repeat_suspects": 2,
+  "ai_sec": 225,
+  "repeat_suspects": 0,
   "repeat_dropped": 0,
   "same_day_dropped": 0,
   "kept": 38
  },
  "ai": {
-  "calls": 76,
-  "ok": 47,
+  "calls": 15,
+  "ok": 6,
   "parse_fail": 0,
   "rate_wait": 0,
-  "quota_day": 2,
+  "quota_day": 4,
   "errors": [
    "503 서버 오류",
    "503 서버 오류",
    "503 서버 오류",
    "503 서버 오류",
    "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
    "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
    "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류",
-   "503 서버 오류"
+   "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+   "429 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t"
   ],
-  "seconds": 451,
+  "seconds": 107,
   "exhausted": [
+   "gemini-flash-lite-latest",
+   "gemini-flash-latest",
    "gemini-flash-latest",
    "gemini-flash-latest"
   ]
@@ -3882,6 +3860,492 @@
    "section": "ent_content",
    "stage": "선별",
    "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "네이버, 개인형 AI 에이전트 '버드' 출시…쇼핑부터 예약·길찾기까지",
+   "url": "https://www.slist.kr/news/articleView.html?idxno=790154",
+   "press": "",
+   "pub_date": "2026-12-16T08:58:00+09:00",
+   "stage": "1차",
+   "reason": "네이버 버드 출시 중복",
+   "section": "ai_tech"
+  },
+  {
+   "title": "아이폰이 나만의 노래방으로…노래 부르고 영상 공유까지",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=02076246645679176&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "press": "이데일리",
+   "pub_date": "2026-12-16T08:51:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "[르포]\"13억에 아이돌·광고·글로벌 유통까지\"…CJ ENM 마케팅 현장 가보니",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=02030326645679176&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "press": "이데일리",
+   "pub_date": "2026-12-16T08:35:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "\"K-팝 제작 방식 자체가 탁월한 수출품\"…美 음악권위지, 방시혁·하이브 다각도 조명",
+   "url": "https://www.newsis.com/view/NISX20261216_0003910540",
+   "press": "뉴시스",
+   "pub_date": "2026-12-16T09:00:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "갤럭시코퍼레이션, 도쿄서 휴머노이드 로봇 공연 '로봇 아레나 : 재팬' 개최",
+   "url": "https://www.mydaily.co.kr/page/view/2026121516234209181",
+   "press": "마이데일리",
+   "pub_date": "2026-12-15T16:24:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "지난해 웹툰 산업 매출 2조5000억원 육박…해외 비중은 15%",
+   "url": "https://biz.chosun.com/it-science/ict/2026/12/15/PMMMXK3O7JAC5HKQGW3EQWMNCY/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+   "press": "조선비즈",
+   "pub_date": "2026-12-15T16:36:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "멈췄던 '고양 K-컬처밸리 아레나' 재가동…내년 3월 착공 추진",
+   "url": "https://news.tf.co.kr/read/national/2401411.htm",
+   "press": "더팩트",
+   "pub_date": "2026-12-15T16:29:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "키보드·마우스 없이 말로 조작…오픈AI ‘스카이다이브’ 내놨다",
+   "url": "https://www.khan.co.kr/article/202612152024005",
+   "press": "경향신문",
+   "pub_date": "2026-12-15T20:24:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "한국서 먹히면 세계서 통한다...AI 에이전트 총집결 격전",
+   "url": "http://www.4th.kr/news/articleView.html?idxno=2124261",
+   "press": "포쓰저널",
+   "pub_date": "2026-12-15T22:24:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "미스터블루, 인기 BL 캐릭터 '꼬마 요정' 변신…굿즈 사업 확대",
+   "url": "http://www.popcornnews.net/news/articleView.html?idxno=144287",
+   "press": "팝콘뉴스",
+   "pub_date": "2026-12-16T08:22:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "전북 콘텐츠산업 미래 '한자리'··· 전북콘텐츠융합진흥원 '2026 콘텐츠페어' 성료",
+   "url": "http://www.jeollailbo.com/news/articleView.html?idxno=819887",
+   "press": "전라일보",
+   "pub_date": "2026-12-15T16:32:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "강유정 문체부 장관 취임…\"팔길이 원칙은 바꿀 수 없는 원칙\"",
+   "url": "https://www.fnnews.com/news/202612151712419240",
+   "press": "파이낸셜뉴스",
+   "pub_date": "2026-12-15T17:30:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "검색부터 예약·구매까지…네이버, AI에이전트 '버드' 공식 출시",
+   "url": "https://www.yna.co.kr/view/AKR20261216034900017?input=1195m",
+   "press": "연합뉴스",
+   "pub_date": "2026-12-16T08:50:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "오라클, 구글·메타 등 420억 달러 신규 계약…빅테크 AI 인프라 협력 확대",
+   "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=97742",
+   "press": "더페어",
+   "pub_date": "2026-12-15T20:06:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "KBS 특별기획 ‘팬덤’, 문화·산업 이끄는 팬심 집중 탐구",
+   "url": "https://enter.etoday.co.kr/news/view/306752",
+   "press": "이투데이",
+   "pub_date": "2026-12-16T08:48:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "fandom_music"
+  },
+  {
+   "title": "베이비몬스터, 열정의 도시도 난리…공연 추가 결정",
+   "url": "https://news.tf.co.kr/read/entertain/2401480.htm",
+   "press": "",
+   "pub_date": "2026-12-15T17:23:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "앤트로픽 주가 5.63% 급등…3억주 보호예수 풀렸는데 왜?",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16301702",
+   "press": "톱스타뉴스",
+   "pub_date": "2026-12-16T00:26:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "“단기 차익 아닌 장기 성장” 위메이드 인수 앞둔 네오펄스, 경영 청사진 공개",
+   "url": "https://www.insight.co.kr/news/586293",
+   "press": "인사이트",
+   "pub_date": "2026-12-15T16:48:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "클레온 “텍스트·음성 넘어 영상으로… AI 인터페이스의 미래 연다” [SBA 글로벌]",
+   "url": "https://it.donga.com/110142/",
+   "press": "IT동아",
+   "pub_date": "2026-12-15T16:48:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "설문조사도 AI가 대신한다…세금으로 마련한 경품까지 '싹쓸이'?",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=01154566645679176&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "press": "이데일리",
+   "pub_date": "2026-12-16T04:02:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "삼성·LG·SK 등 ‘클로드’ 국내 판매",
+   "url": "https://www.seoul.co.kr/news/economy/industry/2026/12/16/20261216030001?wlog_tag3=naver",
+   "press": "서울신문",
+   "pub_date": "2026-12-16T05:05:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "\"넷플릭스도 한국서 콘텐츠 제작하면 투자 혜택 줘야\"",
+   "url": "https://zdnet.co.kr/view/?no=20261215170448",
+   "press": "지디넷코리아",
+   "pub_date": "2026-12-15T17:50:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "메타, AI 에이전트 '뮤즈'에 카카오페이 결제 연동…국내 서비스 확대",
+   "url": "https://www.epnc.co.kr/news/articleView.html?idxno=411263",
+   "press": "테크월드",
+   "pub_date": "2026-12-16T08:20:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "음저협·유튜브, 음악저작물 이용허락 재계약…저작권료 징수·분배",
+   "url": "https://www.gukjenews.com/news/articleView.html?idxno=3783307",
+   "press": "국제뉴스",
+   "pub_date": "2026-12-16T09:02:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "넷플릭스 韓 상륙 10년…이젠 대립이 아닌 공생으로 [MTN 현장+]",
+   "url": "https://news.mtn.co.kr/article/2026121516465789221",
+   "press": "MTN",
+   "pub_date": "2026-12-15T16:48:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "외신보도 20만건 분석해보니...한류, 시각차 크다",
+   "url": "https://www.dongponews.net/news/articleView.html?idxno=62299",
+   "press": "재외동포신문",
+   "pub_date": "2026-12-15T17:00:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "BTS 투어 매출 5.8억달러 1위, 비욘세도 제쳐",
+   "url": "https://www.mk.co.kr/article/12234919",
+   "press": "매일경제",
+   "pub_date": "2026-12-15T17:44:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "[기자의 눈] 쿠팡과 햇반이 함께 ‘을’이 되기 전에",
+   "url": "https://www.sedaily.com/article/20127127?ref=naver",
+   "press": "서울경제",
+   "pub_date": "2026-12-15T19:34:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "[AI 트렌드] 에이전트 글로벌 돌풍, 메타 '뮤즈' 써보니",
+   "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=307032",
+   "press": "파이낸셜포스트",
+   "pub_date": "2026-12-16T08:22:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "韓최초 AI하이브리드 영화 ‘젠플루언서’, 내년 1월6일 개봉",
+   "url": "https://www.munhwa.com/article/11638913?ref=naver",
+   "press": "문화일보",
+   "pub_date": "2026-12-15T16:19:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "[전문가칼럼] 문화기술이 K-컬처 미래 바꾼다",
+   "url": "https://www.etnews.com/20261215000368",
+   "press": "전자신문",
+   "pub_date": "2026-12-15T16:23:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "위메이드 경영권 매각 막바지···中 직접투자 승인에 이사회 재편",
+   "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2504647",
+   "press": "이뉴스투데이",
+   "pub_date": "2026-12-15T16:54:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "[왓챠의 재도전]② 별점·리뷰로 판권 고른다…OTT 시장서 생존할까",
+   "url": "https://www.bloter.net/news/articleView.html?idxno=681454",
+   "press": "블로터",
+   "pub_date": "2026-12-15T17:31:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "클로드 위젯은 건강·금융 앱 연결 불가…위치도 못 읽고 친구 공유도 안 된다",
+   "url": "https://www.wikitree.co.kr/articles/1183574",
+   "press": "위키트리",
+   "pub_date": "2026-12-16T02:10:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "\"이거 나잖아\" 직장인들 푹 빠졌다…현실 버티며 작은 행복 찾는 '치이카와'의 반전 [스프]",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008893218&plink=ORI&cooper=NAVER",
+   "press": "SBS",
+   "pub_date": "2026-12-16T09:01:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "에피소드컴퍼니, KAIST 사이버보안연구센터와 콘텐츠 저작권 보호 MOU",
+   "url": "https://www.newsis.com/view/NISX20261216_0003910695",
+   "press": "뉴시스",
+   "pub_date": "2026-12-16T08:35:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "엔씨, ‘브레이커스’ 내년 상반기 출격… 개발사 재무 건전성 변수로",
+   "url": "https://www.ceoscoredaily.com/page/view/2026121514183266454",
+   "press": "CEOSCOREDAILY",
+   "pub_date": "2026-12-15T16:42:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "넷플릭스냐 챗GPT냐…하나만 구독한다면? [데이터클립]",
+   "url": "https://www.etoday.co.kr/news/view/2661275",
+   "press": "이투데이",
+   "pub_date": "2026-12-15T17:16:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(473자)",
+   "section": "ent_content"
+  },
+  {
+   "title": "SNS 타고 퍼진 '가챠' 열풍... '이곳' 신용카드 결제액 66% 증가",
+   "url": "https://www.insight.co.kr/news/586271",
+   "press": "인사이트",
+   "pub_date": "2026-12-15T16:46:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "'청춘 낭만'에 '세기말 홍콩' 더했다…창작 뮤지컬 '언더 문보우'",
+   "url": "https://www.newsis.com/view/NISX20261215_0003909965",
+   "press": "뉴시스",
+   "pub_date": "2026-12-15T16:58:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "선풍기·커피머신 소리 섞은 로파이, 'Records Talk' 체험판 공개",
+   "url": "https://www.thisisgame.com/articles/434354",
+   "press": "",
+   "pub_date": "2026-12-15T17:03:00+09:00",
+   "stage": "2차",
+   "reason": "본문 내용 부족(456자)",
+   "section": "ent_content"
+  },
+  {
+   "title": "고양시, K-컬처밸리 아레나 사업 재개 맞춰 전담 TF 구성",
+   "url": "https://www.metroseoul.co.kr/article/20261215500963",
+   "press": "메트로신문",
+   "pub_date": "2026-12-15T16:16:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "웹툰 2.5조 시대…콘텐츠 넘어 'IP 산업'으로 판 커진다",
+   "url": "https://www.dongponews.net/news/articleView.html?idxno=62301",
+   "press": "재외동포신문",
+   "pub_date": "2026-12-15T17:02:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "고양에 2만석 공연장 들어선다…‘K-컬처밸리 아레나’ 내년 3월 착공",
+   "url": "https://www.mk.co.kr/article/12234932",
+   "press": "매일경제",
+   "pub_date": "2026-12-15T17:45:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "고양시, K-컬처밸리 아레나 주민설명회 열어",
+   "url": "https://www.yna.co.kr/view/AKR20261216028400060?input=1195m",
+   "press": "연합뉴스",
+   "pub_date": "2026-12-16T08:22:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "국내 웹툰산업 매출 2조4763억원…성장 전망은 전년보다 악화",
+   "url": "https://www.newstnt.com/news/articleView.html?idxno=734117",
+   "press": "뉴스티앤티",
+   "pub_date": "2026-12-15T17:08:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "대화하다 맡긴 일도 처리, 구글 '제미나이 에이전트' 한국 등 4개국 무료 출시",
+   "url": "https://platum.kr/archives/301210",
+   "press": "플래텀",
+   "pub_date": "2026-12-15T23:12:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "[로펌 탐구] 린 엔터팀, M&A부터 전속계약까지…분야 간 협업 강점",
+   "url": "https://www.bloter.net/news/articleView.html?idxno=681458",
+   "press": "블로터",
+   "pub_date": "2026-12-15T16:58:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "韓, 신기술 테스터로… ‘제미나이 에이전트’ 우선 출시 포함",
+   "url": "https://www.dt.co.kr/article/12100778?ref=naver",
+   "press": "디지털타임스",
+   "pub_date": "2026-12-15T17:08:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "제미나이 라이브, 폰 잠가도 작업 계속…70개 이상 언어로 iOS·안드로이드 제공",
+   "url": "https://www.wikitree.co.kr/articles/1183559",
+   "press": "위키트리",
+   "pub_date": "2026-12-15T22:40:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "'엔딩요정'까지 능숙...데뷔 임박한 3인조 걸그룹의 정체는? [자막뉴스]",
+   "url": "https://www.ytn.co.kr/_ln/0134_202612151653089861",
+   "press": "YTN",
+   "pub_date": "2026-12-15T16:53:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "[마켓인사이드] 실적 우려 씻은 오라클…AI 클라우드 성장으로 반전 시동",
+   "url": "https://www.news2day.co.kr/article/20261215500224",
+   "press": "뉴스투데이",
+   "pub_date": "2026-12-15T23:38:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ai_tech"
+  },
+  {
+   "title": "현실과 가상 넘나드는 스릴러 ‘젠플루언서’, 28·29일 전국 시사회로 관객 선 만남",
+   "url": "https://www.nspna.com/news/?mode=view&newsid=840767",
+   "press": "NSP통신",
+   "pub_date": "2026-12-15T16:52:00+09:00",
+   "stage": "2차",
+   "reason": "AI 판정 못 함(한도·오류)",
+   "section": "ent_content"
+  },
+  {
+   "title": "[미르의 알기쉬운 비즈니스]정수기 빌려주는데 신용심사까지…쿠쿠가 돈 버는 법",
+   "url": "https://www.mediapen.com/news/view/1145009",
+   "press": "미디어펜",
+   "pub_date": "2026-12-16T09:08:00+09:00",
+   "section": "own",
+   "stage": "선별",
+   "reason": "게재 상한 35건 (중요도 4)"
   }
  ],
  "removed": []
