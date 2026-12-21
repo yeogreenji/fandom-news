@@ -243,7 +243,7 @@
    "id": "96a154e478bc",
    "title": "[챗ICT]AI 적당히 쓰라고?…토큰 비용에 빅테크 '골머리'",
    "url": "https://news.bizwatch.co.kr/article/mobile/2026/11/06/0032",
-   "press": "비즈니스워치",
+   "press": "비즈워치",
    "pub_date": "2026-11-08T11:00:00+09:00",
    "date_label": "26.11.08",
    "section": "ai_tech",
@@ -544,7 +544,7 @@
   {
    "title": "SM엔터·계열사 개인정보 유출…임직원 주민·계좌번호 털렸다",
    "url": "http://mbn.mk.co.kr/pages/news/newsView.php?category=mbn00007&news_seq_no=5229672",
-   "press": "",
+   "press": "MBN",
    "pub_date": "2026-11-08T16:33:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -598,7 +598,7 @@
   {
    "title": "'2026 KGMA' 리센느, '그랜드 아너스 초이스' 포함 4관왕",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/524026",
-   "press": "",
+   "press": "iMBC연예",
    "pub_date": "2026-11-08T20:41:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -616,7 +616,7 @@
   {
    "title": "'2026 KGMA' 영케이, 그랜드 아티스트상 등 5관왕 영예",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/523995",
-   "press": "",
+   "press": "iMBC연예",
    "pub_date": "2026-11-08T12:13:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -814,7 +814,7 @@
   {
    "title": "한국인 1800만 명이 챗GPT 쓴다…사용시간도 1년 새 2배",
    "url": "http://mbn.mk.co.kr/pages/news/newsView.php?category=mbn00009&news_seq_no=5229679",
-   "press": "",
+   "press": "MBN",
    "pub_date": "2026-11-08T17:06:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -985,7 +985,7 @@
   {
    "title": "앤트로픽 상장에 담긴 모순적 야망",
    "url": "http://weekly.chosun.com/news/articleView.html?idxno=56922",
-   "press": "",
+   "press": "주간조선",
    "pub_date": "2026-11-08T16:00:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -1435,7 +1435,7 @@
   {
    "title": "'스트레이트' '딸깍'에 나도 작가님…창작의 종말?",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/523984",
-   "press": "MBC",
+   "press": "iMBC연예",
    "pub_date": "2026-11-08T09:33:00+09:00",
    "section": "fandom_music",
    "stage": "중복",

@@ -384,7 +384,7 @@
   {
    "title": "‘누적 84억 스트리밍’ 뉴진스, 어느 나라가 가장 많이 들었을까",
    "url": "https://sports.donga.com/ent/article/all/20261213/135190053/1",
-   "press": "동아일보",
+   "press": "스포츠동아",
    "pub_date": "2026-12-13T14:20:00+09:00",
    "stage": "2차",
    "reason": "아티스트 단순 스트리밍 수치 집계 단신",
@@ -483,7 +483,7 @@
   {
    "title": "오픈AI, AI 기기 출시 내년으로 연기…중국에 공급망 자회사 설립",
    "url": "http://mbn.mk.co.kr/pages/news/newsView.php?category=mbn00008&news_seq_no=5236124",
-   "press": "매일경제",
+   "press": "MBN",
    "pub_date": "2026-12-13T17:38:00+09:00",
    "stage": "2차",
    "reason": "본문 파싱 오류 및 하드웨어 기기 이슈",
@@ -681,7 +681,7 @@
   {
    "title": "앤트로픽 상장 흥행에 오픈AI, 내년 초 IPO 재추진 … '1700조원 몸값' 인정받을까",
    "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/13/2026121350038.html",
-   "press": "뉴데일리",
+   "press": "뉴데일리경제",
    "pub_date": "2026-12-13T11:52:00+09:00",
    "stage": "2차",
    "reason": "동일 사안 중복(한국일보 기사 우선 채택)",
@@ -1086,7 +1086,7 @@
   {
    "title": "방탄소년단, 월드투어 마지막 일정 공개…日 공연 9회 추가",
    "url": "https://sports.donga.com/ent/article/all/20261214/135193136/1",
-   "press": "",
+   "press": "스포츠동아",
    "pub_date": "2026-12-14T07:15:00+09:00",
    "stage": "1차",
    "reason": "방탄소년단 공연 단신",
@@ -1275,7 +1275,7 @@
   {
    "title": "“어벤져스가 스트리머 방송에?”…달라진 할리우드 영화 홍보 공식",
    "url": "https://sports.donga.com/ent/article/all/20261213/135189661/1",
-   "press": "",
+   "press": "스포츠동아",
    "pub_date": "2026-12-13T16:37:00+09:00",
    "stage": "1차",
    "reason": "영화 홍보 방식 변화 기획",
@@ -1392,7 +1392,7 @@
   {
    "title": "'우발라2' 박예승→김소연, 개성 넘치는 TOP 6 전격 분석",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/528010",
-   "press": "MBC",
+   "press": "iMBC연예",
    "pub_date": "2026-12-13T19:54:00+09:00",
    "stage": "2차",
    "reason": "오디션 프로그램 출연진 소개 및 단순 콘서트 예매 단신",
@@ -1644,7 +1644,7 @@
   {
    "title": "오픈AI, 새 AI 모델 공개…하루 넘게 혼자 일한다",
    "url": "https://biz.sbs.co.kr/article_hub/20000352443?division=NAVER",
-   "press": "SBS",
+   "press": "SBS Biz",
    "pub_date": "2026-12-14T04:24:00+09:00",
    "section": "ai_tech",
    "stage": "중복",
@@ -1671,7 +1671,7 @@
   {
    "title": "“쇼핑부터 업무까지”…‘AI 비서’ 경쟁 뜨겁다",
    "url": "https://sports.donga.com/it/article/all/20261213/135190840/1",
-   "press": "동아일보",
+   "press": "스포츠동아",
    "pub_date": "2026-12-13T16:18:00+09:00",
    "section": "ai_tech",
    "stage": "2차",
@@ -1824,7 +1824,7 @@
   {
    "title": "13년 전 발표곡의 역주행 신화 베스티, 빌보드 차트인에 투어스 커버까지 '제2의 전성기'",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/528025",
-   "press": "MBC",
+   "press": "iMBC연예",
    "pub_date": "2026-12-14T07:46:00+09:00",
    "section": "fandom_music",
    "stage": "선별",
@@ -1905,7 +1905,7 @@
   {
    "title": "트리플에스 초상 도용·하츠투하츠 악플 채증…‘감시자’로 나선 팬덤 수사대",
    "url": "https://sports.donga.com/ent/article/all/20261213/135190126/1",
-   "press": "동아일보",
+   "press": "스포츠동아",
    "pub_date": "2026-12-13T14:31:00+09:00",
    "section": "fandom_music",
    "stage": "담당자",
@@ -1986,7 +1986,7 @@
   {
    "title": "AI에게 맡겼더니…목표달성 위해 '회계부정'까지",
    "url": "https://biz.sbs.co.kr/article_hub/20000352314?division=NAVER",
-   "press": "SBS",
+   "press": "SBS Biz",
    "pub_date": "2026-12-13T12:10:00+09:00",
    "section": "ai_tech",
    "stage": "담당자",

@@ -29,6 +29,8 @@ DOMAIN_PRESS = {
     "hankookilbo.com": "한국일보", "daily.hankooki.com": "데일리한국", "kukinews.com": "쿠키뉴스",
     "newdaily.co.kr": "뉴데일리", "dailian.co.kr": "데일리안", "asiatoday.co.kr": "아시아투데이",
     "ajunews.com": "아주경제", "newspim.com": "뉴스핌", "etoday.co.kr": "이투데이",
+    # 상위 도메인과 매체가 다른 하위 도메인(2026-12-21 점검)
+    "sports.donga.com": "스포츠동아", "weekly.donga.com": "주간동아", "game.donga.com": "게임동아", "enews.imbc.com": "iMBC연예", "biz.newdaily.co.kr": "뉴데일리경제", "mbn.mk.co.kr": "MBN", "biz.sbs.co.kr": "SBS Biz", "weekly.khan.co.kr": "주간경향", "weekly.chosun.com": "주간조선", "news.bizwatch.co.kr": "비즈워치", "dream.kotra.or.kr": "KOTRA 해외시장뉴스", "news.ebs.co.kr": "EBS뉴스", "journal.kobeta.com": "방송과기술",
     "enter.etoday.co.kr": "비즈엔터", "bravo.etoday.co.kr": "브라보 마이 라이프",   # 이투데이 계열 별도 매체
     "newsway.co.kr": "뉴스웨이", "thebell.co.kr": "더벨", "viva100.com": "브릿지경제",
     "ebn.co.kr": "EBN", "businesspost.co.kr": "비즈니스포스트", "sisajournal.com": "시사저널",

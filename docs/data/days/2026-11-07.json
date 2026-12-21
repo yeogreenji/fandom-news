@@ -371,7 +371,7 @@
   {
    "title": "NYT \"뉴진스 계약에 미성년 보호 빠져\"… 하이브 \"별도 합의로 보장\"",
    "url": "https://it.chosun.com/news/articleView.html?idxno=3000000000420",
-   "press": "",
+   "press": "IT조선",
    "pub_date": "2026-11-06T11:36:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -857,7 +857,7 @@
   {
    "title": "웹젠, 3분기 영업익 29.3% 감소 … 내년 신작 출시로 실적 반등 모색",
    "url": "https://biz.newdaily.co.kr/site/data/html/2026/11/06/2026110600229.html",
-   "press": "뉴데일리",
+   "press": "뉴데일리경제",
    "pub_date": "2026-11-06T16:22:00+09:00",
    "stage": "2차",
    "reason": "게임사 실적 및 신작 IP 관련 기사로 엔터 사업과 무관",
@@ -893,7 +893,7 @@
   {
    "title": "앤트로픽, AI 클로드에 ‘게임 복제’ 제동… 금지 지침 추가",
    "url": "https://game.donga.com/124993/",
-   "press": "동아일보",
+   "press": "게임동아",
    "pub_date": "2026-11-06T10:36:00+09:00",
    "stage": "2차",
    "reason": "게임 코딩 도구 복제 방지 정책 단신",
@@ -1235,7 +1235,7 @@
   {
    "title": "뉴진스 계약서 미성년자 보호 조항 어디갔나…하이브 \"부모 동의했다\"",
    "url": "http://weekly.chosun.com/news/articleView.html?idxno=56894",
-   "press": "조선일보",
+   "press": "주간조선",
    "pub_date": "2026-11-06T09:18:00+09:00",
    "section": "ent_content",
    "stage": "중복",
@@ -1354,7 +1354,7 @@
   {
    "title": "아이덴티티, 마침내 완성된 24人 완전체 \"윤선재→김지후 데뷔 확정\"",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/523787",
-   "press": "MBC",
+   "press": "iMBC연예",
    "section": "ent_content",
    "stage": "수동",
    "reason": "기준 미달(수동 제외)"

@@ -549,7 +549,7 @@
   {
    "title": "카카오, 홍콩·싱가포르서 해외 IR…인적분할 청사진 공유",
    "url": "https://news.bizwatch.co.kr/article/mobile/2026/11/11/0029",
-   "press": "",
+   "press": "비즈워치",
    "pub_date": "2026-11-11T16:20:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -684,7 +684,7 @@
   {
    "title": "대박난 존박 '맥도날드 랩', 해외서 도둑 맞았다…무슨 일?",
    "url": "http://mbn.mk.co.kr/pages/news/newsView.php?category=mbn00009&news_seq_no=5230248",
-   "press": "",
+   "press": "MBN",
    "pub_date": "2026-11-11T14:13:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -765,7 +765,7 @@
   {
    "title": "오픈AI, 매출은 뛰었는데…막대한 적자 지속",
    "url": "https://biz.sbs.co.kr/article_hub/20000345823?division=NAVER",
-   "press": "",
+   "press": "SBS Biz",
    "pub_date": "2026-11-12T04:42:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -990,7 +990,7 @@
   {
    "title": "부르고 찍고 '손안의 노래방'…애플 뮤직의 변신",
    "url": "https://it.chosun.com/news/articleView.html?idxno=3000000000756",
-   "press": "",
+   "press": "IT조선",
    "pub_date": "2026-11-11T11:42:00+09:00",
    "stage": "1차",
    "reason": "같은 사안 대표 기사로 검토",
@@ -1575,7 +1575,7 @@
   {
    "title": "예능선 친근하게, 무대에선 매섭게…하츠웨이브, 데뷔 7개월 만에 장충으로",
    "url": "https://sports.donga.com/ent/article/all/20261111/135004316/1",
-   "press": "동아일보",
+   "press": "스포츠동아",
    "pub_date": "2026-11-11T09:53:00+09:00",
    "stage": "수동",
    "reason": "기준 미달(수동 제외)",
@@ -1683,7 +1683,7 @@
   {
    "title": "[마켓 브리핑] 우려에서 구원투수로…코어위브 호실적에 증시 호재",
    "url": "https://biz.sbs.co.kr/article_hub/20000345844?division=NAVER",
-   "press": "SBS",
+   "press": "SBS Biz",
    "pub_date": "2026-11-12T07:35:00+09:00",
    "stage": "수동",
    "reason": "기준 미달(수동 제외)",

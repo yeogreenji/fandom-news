@@ -390,7 +390,7 @@
   {
    "title": "시키지 않아도 일한다…앤트로픽, AI 에이전트 '클로드 듀엣' 출시",
    "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003206",
-   "press": "",
+   "press": "IT조선",
    "pub_date": "2026-12-11T17:18:00+09:00",
    "stage": "1차",
    "reason": "앤트로픽 에이전트 중복 보도",
@@ -1173,7 +1173,7 @@
   {
    "title": "몬스타엑스→아이브 스타쉽 시그 팝업 열린다…다채로운 콘셉트",
    "url": "https://sports.donga.com/ent/article/all/20261211/135184753/1",
-   "press": "동아일보",
+   "press": "스포츠동아",
    "pub_date": "2026-12-11T16:04:00+09:00",
    "stage": "2차",
    "reason": "단순 팝업 오픈 단신",
@@ -1272,7 +1272,7 @@
   {
    "title": "[체험기] 메타 AI 비서 ‘뮤즈’ … ‘피클’처럼 전화 안 되지만 PC 연동 통한 업무효율 강점",
    "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/11/2026121150100.html",
-   "press": "뉴데일리",
+   "press": "뉴데일리경제",
    "pub_date": "2026-12-11T10:38:00+09:00",
    "stage": "2차",
    "reason": "AI 비서 체험기로 엔터 팬덤 무관",
@@ -1668,7 +1668,7 @@
   {
    "title": "진진경, 단독 콘서트 앞두고 ‘첫눈에’ 음반·공식 굿즈 예판",
    "url": "https://sports.donga.com/ent/article/all/20261211/135185275/1",
-   "press": "동아일보",
+   "press": "스포츠동아",
    "pub_date": "2026-12-11T16:52:00+09:00",
    "stage": "2차",
    "reason": "본문 내용 부족(404자)",
@@ -1749,7 +1749,7 @@
   {
    "title": "[칼럼] 한국이 최대 시장인데 '국내 패싱'…'림버스 컴퍼니' 흥행에 취한 프로젝트 문",
    "url": "https://game.donga.com/125555/",
-   "press": "동아일보",
+   "press": "게임동아",
    "pub_date": "2026-12-11T16:00:00+09:00",
    "stage": "2차",
    "reason": "개별 게임사의 운영 논란 및 표절 시비 기사",
@@ -1785,7 +1785,7 @@
   {
    "title": "민수현·장한별·김수찬, 상위권 도약 '빨간불'",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/527866",
-   "press": "MBC",
+   "press": "iMBC연예",
    "pub_date": "2026-12-11T17:23:00+09:00",
    "stage": "2차",
    "reason": "팬덤 플랫폼 투표 순위 단순 안내 기사",
@@ -2325,7 +2325,7 @@
   {
    "title": "전 세계 케이팝 공연 수요 210% 폭증에 ‘절반 이상’이 방탄소년단",
    "url": "https://sports.donga.com/ent/article/all/20261211/135176066/1",
-   "press": "동아일보",
+   "press": "스포츠동아",
    "pub_date": "2026-12-11T14:12:00+09:00",
    "section": "ent_content",
    "stage": "선별",
@@ -2361,7 +2361,7 @@
   {
    "title": "[10분 문화톡] 한한령 '해빙' 첫발…K-콘텐츠 위기인가 기회인가?",
    "url": "http://news.ebs.co.kr/ebsnews/allView/60799327/N",
-   "press": "news.ebs.co.kr",
+   "press": "EBS뉴스",
    "pub_date": "2026-12-11T19:08:00+09:00",
    "section": "ent_content",
    "stage": "선별",
@@ -2568,7 +2568,7 @@
   {
    "title": "지드래곤X김태호 PD, '굿데이' 시즌2로 돌아온다…2027년 공개 확정",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/527873",
-   "press": "MBC",
+   "press": "iMBC연예",
    "pub_date": "2026-12-11T18:22:00+09:00",
    "section": "ent_content",
    "stage": "선별",
@@ -3720,7 +3720,7 @@
   {
    "title": "방탄소년단, NCT 127 기세에 '휘청'",
    "url": "http://enews.imbc.com/News/RetrieveNewsInfo/527843",
-   "press": "MBC",
+   "press": "iMBC연예",
    "pub_date": "2026-12-11T15:32:00+09:00",
    "section": "fandom_music",
    "stage": "담당자",
@@ -3792,7 +3792,7 @@
   {
    "title": "에피소드컴퍼니, 'AI 크리에이티브 스튜디오' 출범",
    "url": "http://mbn.mk.co.kr/pages/news/newsView.php?category=mbn00003&news_seq_no=5235868",
-   "press": "매일경제",
+   "press": "MBN",
    "pub_date": "2026-12-11T16:11:00+09:00",
    "section": "ent_content",
    "stage": "담당자",
