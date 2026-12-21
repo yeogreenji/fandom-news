@@ -53,5 +53,16 @@ assert P.resolve_press("https://xyz.mk.co.kr/a", "매경이코노미") == "매�
 assert P.resolve_press("https://abc.mk.co.kr/a") == "매일경제"
 assert set(P.UNVERIFIED) == {"xyz.mk.co.kr", "abc.mk.co.kr"}, P.UNVERIFIED
 assert P.resolve_press("https://unknown-site.kr/a", None, "어느신문") == "어느신문"
+# 시리즈 기획: 한 편이 남으면 다른 편도 1차 제외를 취소하고, 2차에서 빠진 편은 다시 요약을 받아 싣는다
+ser = [{"id": "s1", "title": "먼작귀부터 산리오까지[유통가 IP 전쟁①]", "url": "https://www.newsis.com/view/1", "triage": {"decision": "exclude", "importance": 2}},
+       {"id": "s2", "title": "빵부터 테마파크까지[유통가 IP 전쟁②]", "url": "https://www.newsis.com/view/2", "triage": {"decision": "include", "importance": 4}},
+       {"id": "s3", "title": "다른 매체 기사[유통가 IP 전쟁③]", "url": "https://other.example.com/3", "triage": {"decision": "exclude", "importance": 2}},
+       {"id": "s4", "title": "[격변 2026] 연도는 시리즈 번호가 아님", "url": "https://www.newsis.com/view/4", "triage": {"decision": "exclude", "importance": 2}}]
+assert R.protect_series(ser) == 1 and ser[0]["triage"]["decision"] == "maybe" and ser[2]["triage"]["decision"] == "exclude"
+ser[0]["review"] = {"keep": False}; ser[1]["review"] = {"keep": True}; ser[0]["pub_date"] = ser[1]["pub_date"] = "2026-12-20T09:00:00+09:00"
+_rb = L.review_batch
+L.review_batch = lambda items, mx, force=False, note="", task="review": {it["id"]: {"id": it["id"], "keep": False, "summary": "요약 **핵심** 문장."} for it in items}
+assert R.rescue_series(ser[:2], {"max_body_chars": 1000}) == 1 and ser[0]["review"]["keep"] and ser[0]["review"]["must_include"]
+L.review_batch = _rb
 print("OK")
 shutil.rmtree(tmp)

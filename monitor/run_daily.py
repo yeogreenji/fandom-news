@@ -16,7 +16,7 @@ from .common import (DAYS_DIR, KST, SECTION_ORDER, STATE_FILE, date_label, load_
 from .fetch import fetch_article
 from . import press as press_mod
 from .press import press_from_domain, resolve_press
-from .textutil import (_bigrams, _norm_title, _sim, cluster, detect_series, query_terms,
+from .textutil import (_bigrams, _norm_title, _sim, cluster, detect_series, domain, query_terms,
                        rule_excluded, snippet_has, snippet_has_all, topic_links, topic_tokens)
 
 log = logging.getLogger("monitor")
@@ -618,6 +618,55 @@ def rescue_own(items: list[dict], cfg: dict) -> int:
     return n
 
 
+# ── 시리즈 기획: 한 편을 실으면 같은 시리즈의 다른 편도 함께 싣는다(2026-12-21 담당자 요청) ──
+def _series_key(it: dict) -> tuple | None:
+    s = detect_series(it.get("title", ""))
+    return (domain(it.get("url", "")), s["name"]) if s else None
+
+
+def _published_series(days: int = 7) -> set:
+    return {k for r in recent_items(days) if (k := _series_key(r))}
+
+
+def protect_series(items: list[dict]) -> int:
+    """1차에서 빠진 기사라도, 같은 시리즈의 다른 편이 후보에 남아 있거나 최근에 실렸으면 검토 대상으로 되돌린다."""
+    alive = {k for it in items if (it.get("triage") or {}).get("decision") in ("include", "maybe") and (k := _series_key(it))}
+    alive |= _published_series()
+    n = 0
+    for it in items:
+        t = it.get("triage") or {}
+        if t.get("decision") == "exclude" and _series_key(it) in alive:
+            t.update(decision="maybe", importance=max(t.get("importance", 2), 3), reason="시리즈 기획(같은 시리즈 다른 편과 함께 검토)")
+            n += 1
+            log.info("시리즈 다른 편 1차 제외 취소: %s", it.get("title", "")[:40])
+    return n
+
+
+def rescue_series(items: list[dict], cfg: dict) -> int:
+    """2차에서 빠진 기사가, 싣기로 한(또는 최근 7일에 실은) 시리즈의 다른 편이면 요약을 받아 함께 싣는다."""
+    kept = {k for it in items if (it.get("review") or {}).get("keep") and (k := _series_key(it))} | _published_series()
+    cands = [it for it in items if (r := it.get("review")) is not None and not r.get("keep") and _series_key(it) in kept]
+    if not cands:
+        return 0
+    note = ("이 기사들은 이미 싣기로 한 시리즈 기획의 다른 편이다. 담당자 기준상 시리즈는 모든 편을 함께 싣는다. keep=true로 두고 "
+            "섹션은 같은 시리즈의 다른 편과 맞추며, 본문에 있는 사실만으로 요약하고 가장 중요한 문장 1개만 **굵게** 표시한다.")
+    n = 0
+    for batch in _chunks(cands, 4):
+        try:
+            res = llm.review_batch(batch, cfg["max_body_chars"], force=True, note=note)
+        except Exception as e:
+            log.error("시리즈 다른 편 재판정 실패(%d건): %s", len(batch), e)
+            continue
+        for it in batch:
+            r = res.get(it["id"])
+            if r and (r.get("summary") or "").strip():
+                r["keep"], r["must_include"] = True, True   # 상한·내용 부족 제외에 걸리지 않게
+                it["review"] = r
+                n += 1
+                log.info("시리즈 다른 편 포함: %s", it.get("title", "")[:40])
+    return n
+
+
 def rescue_watch(items: list[dict], cfg: dict) -> int:
     """빠뜨리지 말라고 정한 키워드(설정 watch_terms: 위버스·디어유 등) 기사가 2차에서 빠졌으면 한 번 더 판정.
     같은 사안 중복·단순 시세 기사·이름만 같은 다른 회사(위버스브레인 등)는 그대로 제외한다."""
@@ -963,6 +1012,7 @@ def main(argv=None):
         log.info("1차 선별 대상 %d건 (사전 제외 %d건)", len(items), len(pre_dropped))
         run_triage(items, cfg)
         stats["own_protected"] = protect_own(items)
+        stats["series_protected"] = protect_series(items)
         to_review, overflow = pick_for_review(items, review_cap, cfg.get("review_reserve", {}), cfg)
         for it in items:
             t = it["triage"]
@@ -1075,6 +1125,7 @@ def main(argv=None):
         if not quota_out:
             stats["own_rescued"] = rescue_own(to_review, cfg)
             stats["watch_rescued"] = rescue_watch(to_review, cfg)
+            stats["series_rescued"] = rescue_series(to_review, cfg)
         stats["own_promoted"] = promote_own(to_review)
         # 요약 사실 검증 → 분량 보정 → 다시 검증 → 내용 부족 제외
         n1, issues = verify_summaries(to_review, cfg)
