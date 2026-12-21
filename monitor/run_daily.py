@@ -527,7 +527,8 @@ def verify_summaries(items: list[dict], cfg: dict) -> tuple[int, dict]:
 # 자사 이름이 요약·제목에 나오면 어느 키워드로 수집됐든 자사 섹션으로 옮긴다(주가 기사의 종목 나열은 제외)
 _STOCK_RE = re.compile(r"관련주|특징주|엔터주|테마주|주가|매수세|목표주가|상한가|하한가|급등|급락")
 _OWN_TERMS = ["비마이프렌즈", "서우석", "비스테이지", "b.stage", "bemyfriends", "드림어스", "플로집", "Dreamus"]
-# 드림어스가 투자한 기획사·아티스트(기준 문서 '자사' 범위). 기사에 관계 표현이 없어도 섹션만 자사로 옮긴다
+# 드림어스가 투자한 기획사·아티스트. 기준: 기사에 드림어스·플로·플로집이 직접 나오지 않으면 자사가 아니다
+# → 이 이름만으로는 자사로 옮기지 않고, 자사로 분류돼 있으면 엔터·콘텐츠로 돌려보낸다
 _OWN_RELATED_TERMS = ["타이탄콘텐츠", "타이탄뮤직", "앳하트", "AtHeart", "알앤디컴퍼니"]
 
 
@@ -538,7 +539,11 @@ def promote_own(items: list[dict]) -> int:
         # 자사로 분류됐는데 제목·요약·본문 어디에도 자사 이름이 없으면 오분류(예: ‘드림에이지’를 드림어스로 착각)
         if r.get("keep") and r.get("section") == "own":
             whole = it.get("title", "") + " " + (r.get("summary") or "") + " " + (it.get("body") or "")[:6000]
-            if not (_OWN_MENTION_RE.search(whole) or any(t.lower() in whole.lower() for t in _OWN_RELATED_TERMS)):
+            if not _OWN_MENTION_RE.search(whole) and any(t.lower() in whole.lower() for t in _OWN_RELATED_TERMS):
+                r["section"], r["subsection"] = "ent_content", "ent_biz"
+                log.info("투자처만 언급(자사 이름 없음) → 엔터·콘텐츠로 이동: %s", it.get("title", "")[:40])
+                continue
+            if not _OWN_MENTION_RE.search(whole):
                 r["keep"] = False
                 r["reason"] = "자사 이름이 기사에 없음(자사 오분류)"
                 log.info("자사 오분류 제외: %s", it.get("title", "")[:40])
@@ -546,7 +551,7 @@ def promote_own(items: list[dict]) -> int:
         if not r.get("keep") or r.get("section") == "own":
             continue
         text = (it.get("title", "") + " " + (r.get("summary") or "")).lower()
-        terms = _OWN_TERMS + _OWN_RELATED_TERMS
+        terms = _OWN_TERMS
         if any(t.lower() in text for t in terms) and not _STOCK_RE.search(text):
             r["section"], r["subsection"] = "own", "own"
             r["importance"] = max(r.get("importance", 3), 4)
