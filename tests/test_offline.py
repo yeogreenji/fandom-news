@@ -42,5 +42,16 @@ assert len(day["items"]) == 3, len(day["items"])   # 포토 제거, 중복 1건 
 R.main(["--hours", "24"])
 day2 = json.load(open(next(C.DAYS_DIR.glob("*.json"))))
 assert len(day2["items"]) == 3
+# 매체명: 본지와 다른 하위 주소는 따로 표기, 등록 안 된 하위 주소는 네이버 표기 우선 + 점검 기록
+import monitor.press as P
+assert P.resolve_press("https://sports.donga.com/a") == "스포츠동아"
+assert P.resolve_press("https://www.donga.com/a", "스포츠동아") == "동아일보"
+assert P.resolve_press("https://enter.etoday.co.kr/a") == "비즈엔터"
+assert P.resolve_press("https://news.mk.co.kr/a") == "매일경제"
+P.UNVERIFIED.clear()
+assert P.resolve_press("https://xyz.mk.co.kr/a", "매경이코노미") == "매경이코노미"
+assert P.resolve_press("https://abc.mk.co.kr/a") == "매일경제"
+assert set(P.UNVERIFIED) == {"xyz.mk.co.kr", "abc.mk.co.kr"}, P.UNVERIFIED
+assert P.resolve_press("https://unknown-site.kr/a", None, "어느신문") == "어느신문"
 print("OK")
 shutil.rmtree(tmp)

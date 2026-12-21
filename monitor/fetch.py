@@ -124,6 +124,7 @@ def fetch_article(item: dict) -> dict:
         html = _get(item["naver_url"])
         if html:
             body, press = _from_naver(html)
+            item["page_press"] = press   # 네이버 기사 페이지에 적힌 매체명(등록 안 된 하위 주소 판별용)
             if not item.get("title"):
                 item["title"], item["_meta_date"] = _meta_title_date(html)
             elif is_truncated(item["title"]):   # 네이버 API가 '...'로 자른 제목 복원

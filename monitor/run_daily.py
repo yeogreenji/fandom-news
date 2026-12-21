@@ -14,7 +14,8 @@ from . import llm, sources, workdays
 from .common import (DAYS_DIR, KST, SECTION_ORDER, STATE_FILE, date_label, load_yaml, now_kst,
                      read_json, settings, update_index, url_id, write_json)
 from .fetch import fetch_article
-from .press import press_from_domain
+from . import press as press_mod
+from .press import press_from_domain, resolve_press
 from .textutil import (_bigrams, _norm_title, _sim, cluster, detect_series, query_terms,
                        rule_excluded, snippet_has, snippet_has_all, topic_links, topic_tokens)
 
@@ -874,7 +875,7 @@ def to_record(it: dict) -> dict:
     return {
         "id": it["id"], "title": it["title"], "url": it["url"],
         # 언론사명: 도메인 매핑 → 네이버 표기 → AI 추정 순(AI가 IT동아를 동아일보로 쓰는 식의 오류 방지)
-        "press": (press_from_domain(it["url"]) or it.get("press") or r.get("press") or "").strip(),
+        "press": resolve_press(it["url"], it.get("page_press"), it.get("press") or r.get("press")),
         "pub_date": it["pub_date"], "date_label": date_label(pub),
         "section": r["section"], "subsection": sub,
         "importance": r.get("importance", 3), "kind": r.get("kind", "news"),
@@ -1193,6 +1194,7 @@ def main(argv=None):
         "window": {"from": since.isoformat(timespec="minutes"), "to": until.isoformat(timespec="minutes")},
         "cap": cap,
         "stats": {**stats, "kept": len(merged)},
+        "press_unverified": dict(sorted(press_mod.UNVERIFIED.items())),   # 등록 안 된 하위 주소 → 쓴 매체명(점검용)
         "ai": {k: v for k, v in llm.STATS.items()},
         "items": sort_records(merged),
         "excluded": (prev.get("excluded", []) + excluded)[-400:],

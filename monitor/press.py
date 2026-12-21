@@ -65,15 +65,44 @@ PRESS_PRIORITY = [
 ]
 
 
-def press_from_domain(url: str) -> str | None:
+# 본지와 같은 매체로 봐도 되는 흔한 하위 주소(뉴스·모바일·보기 페이지)
+_SAME_OUTLET_PREFIX = {"www", "m", "news", "view", "mobile", "n", "v", "app", "amp", "web"}
+# 등록되지 않은 하위 주소가 나온 기록(매일 결과 파일의 press_unverified에 남겨 점검 때 확인)
+UNVERIFIED: dict[str, str] = {}
+
+
+def _lookup(url: str) -> tuple[str | None, bool]:
+    """(매체명, 확정 여부). 확정 = 주소 전체가 등록돼 있거나, 본지 주소에 흔한 접두어만 붙은 경우.
+    미확정 = sports.donga.com처럼 등록 안 된 하위 주소가 상위 도메인으로만 걸린 경우(계열 다른 매체일 수 있음)."""
     try:
         host = urlparse(url).netloc.lower()
     except Exception:
-        return None
+        return None, False
     host = host.removeprefix("www.").removeprefix("m.")
     parts = host.split(".")
     for i in range(len(parts) - 1):
         cand = ".".join(parts[i:])
         if cand in DOMAIN_PRESS:
-            return DOMAIN_PRESS[cand]
-    return None
+            exact = i == 0 or all(p in _SAME_OUTLET_PREFIX for p in parts[:i])
+            return DOMAIN_PRESS[cand], exact
+    return None, False
+
+
+def press_from_domain(url: str) -> str | None:
+    return _lookup(url)[0]
+
+
+def resolve_press(url: str, page_press: str | None = None, ai_press: str | None = None) -> str:
+    """게재 기록에 쓸 매체명.
+    주소가 확정이면 등록된 이름, 미확정 하위 주소면 기사 페이지(네이버) 표기를 우선하고
+    그것도 없으면 상위 도메인 이름을 쓰되 점검 대상으로 기록한다."""
+    name, exact = _lookup(url)
+    page_press = (page_press or "").strip()
+    if name and exact:
+        return name
+    if name:   # 미확정 하위 주소
+        host = urlparse(url).netloc.lower()
+        chosen = page_press or name
+        UNVERIFIED[host] = chosen
+        return chosen
+    return page_press or (ai_press or "").strip()
