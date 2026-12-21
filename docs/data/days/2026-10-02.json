@@ -387,7 +387,10 @@
    "tags": [
     "AI 미판정"
    ],
-   "series": null,
+   "series": {
+    "name": "카카오 인사 전망",
+    "no": 1
+   },
    "lang": "ko",
    "cluster_size": 1
   },

@@ -268,7 +268,10 @@
    "tags": [
     "동일 보도 3건"
    ],
-   "series": null,
+   "series": {
+    "name": "2026 총결산-가요",
+    "no": 3
+   },
    "lang": "ko",
    "cluster_size": 3
   },
@@ -326,6 +329,54 @@
    "reason": "AI 기본법 개정안 공청회 및 창작물 표시 정책",
    "tags": [],
    "series": null,
+   "lang": "ko",
+   "cluster_size": 1
+  },
+  {
+   "id": "0b8a4314be57",
+   "title": "전문가 38인에 물었다…올해 최고 가수는? '방탄소년단' [2026 총결산-가요]①",
+   "url": "https://www.news1.kr/entertain/music/6391616",
+   "press": "뉴스1",
+   "pub_date": "2026-12-19T07:00:00+09:00",
+   "date_label": "26.12.19",
+   "section": "ent_content",
+   "subsection": "ent_market",
+   "importance": 3,
+   "kind": "trend",
+   "must_include": false,
+   "summary": "가요 전문가 38명을 대상으로 한 연말 설문조사에서 방탄소년단(BTS)이 9표를 얻어 올해 최고 가수로 꼽혔다. 2위는 6표를 받은 에이티즈, 3위는 4표를 받은 빅뱅이었다. **방탄소년단은 군복무를 마치고 약 3년 9개월 만에 완전체로 컴백해 정규 5집 ‘아리랑’으로 빌보드 200 1위를 기록했다.**",
+   "reason": "가요 전문가 설문 결산(올해 최고 가수)",
+   "tags": [
+    "수동 추가"
+   ],
+   "series": {
+    "name": "2026 총결산-가요",
+    "no": 1
+   },
+   "lang": "ko",
+   "cluster_size": 1
+  },
+  {
+   "id": "a86bf7498ef1",
+   "title": "전문가 38인에 물었다…올해 최고 신인은? 'A2O 라이트' [2026 총결산-가요]②",
+   "url": "https://www.news1.kr/entertain/music/6391238",
+   "press": "뉴스1",
+   "pub_date": "2026-12-19T07:01:00+09:00",
+   "date_label": "26.12.19",
+   "section": "ent_content",
+   "subsection": "ent_market",
+   "importance": 3,
+   "kind": "trend",
+   "must_include": false,
+   "summary": "가요 전문가 38명을 대상으로 한 연말 설문조사에서 A2O 라이트가 25표를 얻어 올해 최고 신인으로 꼽혔다. 2위는 6표를 받은 롱샷, 3위는 3표를 받은 알파드라이브원이었다. **A2O 라이트는 데뷔곡 ‘니온’이 발매 29시간 만에 멜론 TOP100 1위에 올랐다.** 올해 K팝 아이돌 시장에는 각기 다른 색깔과 무기를 가진 신예들이 잇따라 등장해 경쟁이 치열했다.",
+   "reason": "가요 전문가 설문 결산(올해 최고 신인)",
+   "tags": [
+    "수동 추가"
+   ],
+   "series": {
+    "name": "2026 총결산-가요",
+    "no": 2
+   },
    "lang": "ko",
    "cluster_size": 1
   },

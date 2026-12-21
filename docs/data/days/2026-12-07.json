@@ -373,10 +373,7 @@
    "tags": [
     "인터뷰"
    ],
-   "series": {
-    "name": "AGF 20",
-    "no": 26
-   },
+   "series": null,
    "lang": "ko",
    "cluster_size": 1
   },

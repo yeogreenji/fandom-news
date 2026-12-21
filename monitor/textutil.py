@@ -16,7 +16,10 @@ EXCLUDE_TITLE = re.compile(
     re.IGNORECASE,
 )
 
-SERIES_RE = re.compile(r"\[([^\]\[]{2,30}?)\s*([①-⑳]|\d{1,2}(?:편|회)?|\(\d{1,2}\))\s*\]")
+# 번호가 괄호 안에 있는 형태: [유통가 IP 전쟁②]. 연도([격변 2026])를 번호로 읽지 않도록 숫자 앞이 숫자면 제외
+SERIES_RE = re.compile(r"\[([^\]\[]{2,30}?)\s*([①-⑳]|(?<![\d.])\d{1,2}(?:편|회)?|\(\d{1,2}\))\s*\]")
+# 번호가 괄호 뒤에 붙는 형태: [2026 총결산-가요]③
+SERIES_AFTER_RE = re.compile(r"\[([^\]\[]{2,30})\]\s*([①-⑳])")
 CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 
 
@@ -103,7 +106,7 @@ def cluster(items: list[dict], threshold: float = 0.45) -> list[dict]:
 
 
 def detect_series(title: str) -> dict | None:
-    m = SERIES_RE.search(title or "")
+    m = SERIES_RE.search(title or "") or SERIES_AFTER_RE.search(title or "")
     if not m:
         return None
     name, no = m.group(1).strip(), m.group(2)
