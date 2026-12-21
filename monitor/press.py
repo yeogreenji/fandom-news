@@ -29,6 +29,7 @@ DOMAIN_PRESS = {
     "hankookilbo.com": "한국일보", "daily.hankooki.com": "데일리한국", "kukinews.com": "쿠키뉴스",
     "newdaily.co.kr": "뉴데일리", "dailian.co.kr": "데일리안", "asiatoday.co.kr": "아시아투데이",
     "ajunews.com": "아주경제", "newspim.com": "뉴스핌", "etoday.co.kr": "이투데이",
+    "enter.etoday.co.kr": "비즈엔터", "bravo.etoday.co.kr": "브라보 마이 라이프",   # 이투데이 계열 별도 매체
     "newsway.co.kr": "뉴스웨이", "thebell.co.kr": "더벨", "viva100.com": "브릿지경제",
     "ebn.co.kr": "EBN", "businesspost.co.kr": "비즈니스포스트", "sisajournal.com": "시사저널",
     "news.einfomax.co.kr": "연합인포맥스", "einfomax.co.kr": "연합인포맥스",
