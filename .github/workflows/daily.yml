@@ -2,11 +2,12 @@ name: Daily monitor
 
 on:
   schedule:
+    # 2026-12-31까지만 운영(고객사 종료) — 12월에만 예약, 2027-01-01부터는 아래 gate에서 모두 중단
     # 한국시간 09:12 실행(기준시각 09:10 직후), 09:42·10:12·12:17은 지연·실패 대비 재시도
-    - cron: "12 0 * * *"
-    - cron: "42 0 * * *"
-    - cron: "12 1 * * *"
-    - cron: "17 3 * * *"
+    - cron: "12 0 * 12 *"
+    - cron: "42 0 * 12 *"
+    - cron: "12 1 * 12 *"
+    - cron: "17 3 * 12 *"
   workflow_dispatch:
     inputs:
       hours:
@@ -24,7 +25,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 종료일 확인: 2027-01-01(한국시간)부터 GitHub 예약·cron-job.org 호출 모두 수집하지 않음
+  # 꼭 다시 돌려야 하면 Run workflow에서 hours를 직접 넣으면 실행됨
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          END_DATE: "20270101"
+          HOURS: ${{ github.event.inputs.hours }}
+        run: |
+          if [ -z "$HOURS" ] && [ "$(TZ=Asia/Seoul date +%Y%m%d)" -ge "$END_DATE" ]; then
+            echo "운영 종료(2027-01-01부터) — 수집하지 않습니다."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   collect:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
