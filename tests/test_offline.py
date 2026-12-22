@@ -62,6 +62,8 @@ assert R.protect_series(ser) == 1 and ser[0]["triage"]["decision"] == "maybe" an
 ser[0]["review"] = {"keep": False}; ser[1]["review"] = {"keep": True}; ser[0]["pub_date"] = ser[1]["pub_date"] = "2026-12-20T09:00:00+09:00"
 _rb = L.review_batch
 L.review_batch = lambda items, mx, force=False, note="", task="review": {it["id"]: {"id": it["id"], "keep": False, "summary": "요약 **핵심** 문장."} for it in items}
+assert R.rescue_series(ser[:2], {"max_body_chars": 1000}) == 0 and not ser[0]["review"]["keep"]   # 무관한 편은 넣지 않는다
+L.review_batch = lambda items, mx, force=False, note="", task="review": {it["id"]: {"id": it["id"], "keep": True, "summary": "요약 **핵심** 문장."} for it in items}
 assert R.rescue_series(ser[:2], {"max_body_chars": 1000}) == 1 and ser[0]["review"]["keep"] and ser[0]["review"]["must_include"]
 L.review_batch = _rb
 # 플로가 유통처·차트 목록으로만 나오는 기사는 자사가 아니다

@@ -678,24 +678,27 @@ def protect_series(items: list[dict]) -> int:
 
 
 def rescue_series(items: list[dict], cfg: dict) -> int:
-    """2차에서 빠진 기사가, 싣기로 한(또는 최근 7일에 실은) 시리즈의 다른 편이면 요약을 받아 함께 싣는다."""
+    """2차에서 빠진 기사가, 싣기로 한(또는 최근 7일에 실은) 시리즈의 다른 편이면 한 번 더 판정한다.
+    담당자 기준(2026-12-22): 시리즈는 모아 싣되, 두 회사 사업과 완전히 무관한 편은 넣지 않는다."""
     kept = {k for it in items if (it.get("review") or {}).get("keep") and (k := _series_key(it))} | _published_series()
     cands = [it for it in items if (r := it.get("review")) is not None and not r.get("keep") and _series_key(it) in kept]
     if not cands:
         return 0
-    note = ("이 기사들은 이미 싣기로 한 시리즈 기획의 다른 편이다. 담당자 기준상 시리즈는 모든 편을 함께 싣는다. keep=true로 두고 "
-            "섹션은 같은 시리즈의 다른 편과 맞추며, 본문에 있는 사실만으로 요약하고 가장 중요한 문장 1개만 **굵게** 표시한다.")
+    note = ("이 기사들은 이미 싣기로 한 시리즈 기획의 다른 편이다. 시리즈는 가능한 한 모든 편을 함께 싣는다. "
+            "팬덤·음악·엔터·콘텐츠 IP·관련 플랫폼과 조금이라도 닿아 있으면 keep=true로 두고 같은 시리즈의 다른 편과 섹션을 맞춘다. "
+            "다만 그 주제들과 완전히 무관한 편(예: 여행·금융·일반 쇼핑 앱 이야기)이면 keep=false를 유지한다. "
+            "본문에 있는 사실만으로 요약하고 가장 중요한 문장 1개만 **굵게** 표시한다.")
     n = 0
     for batch in _chunks(cands, 4):
         try:
-            res = llm.review_batch(batch, cfg["max_body_chars"], force=True, note=note)
+            res = llm.review_batch(batch, cfg["max_body_chars"], note=note)
         except Exception as e:
             log.error("시리즈 다른 편 재판정 실패(%d건): %s", len(batch), e)
             continue
         for it in batch:
             r = res.get(it["id"])
-            if r and (r.get("summary") or "").strip():
-                r["keep"], r["must_include"] = True, True   # 상한·내용 부족 제외에 걸리지 않게
+            if r and r.get("keep") and (r.get("summary") or "").strip():
+                r["must_include"] = True   # 상한·내용 부족 제외에 걸리지 않게
                 it["review"] = r
                 n += 1
                 log.info("시리즈 다른 편 포함: %s", it.get("title", "")[:40])
