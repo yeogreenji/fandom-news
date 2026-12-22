@@ -64,5 +64,17 @@ _rb = L.review_batch
 L.review_batch = lambda items, mx, force=False, note="", task="review": {it["id"]: {"id": it["id"], "keep": False, "summary": "요약 **핵심** 문장."} for it in items}
 assert R.rescue_series(ser[:2], {"max_body_chars": 1000}) == 1 and ser[0]["review"]["keep"] and ser[0]["review"]["must_include"]
 L.review_batch = _rb
+# 플로가 유통처·차트 목록으로만 나오는 기사는 자사가 아니다
+_l = lambda t, b: {"title": t, "body": b, "description": ""}
+assert R._flo_listed_only(_l("경기시나위오케스트라 '축제' 디지털 음원 공개", "해당 음원은 멜론, 지니, 벅스, 플로, 바이브 등의 국내 플랫폼을 통해 서비스된다."))
+assert R._flo_listed_only(_l("베스티 역주행", "21일 오전 9시 기준 멜론 톱100과 지니·벅스 실시간 차트, 플로 차트에서 모두 2위를 기록했다."))
+assert not R._flo_listed_only(_l("플로, 챗GPT 플러그인 출시", "멜론, 지니, 플로 가운데 처음이다."))
+assert not R._flo_listed_only(_l("지니 연말결산", "네이버, 드림어스컴퍼니(FLO), 카카오엔터테인먼트(멜론), 케이티지니뮤직, NHN벅스가 협약했다."))
+assert not R._flo_listed_only(_l("음원 앱 이용자 조사", "플로는 이용자가 줄었다. 멜론, 지니, 플로, 벅스 순이다."))
+assert not R._own_mention(_l("롯데월드 드림스테이지", "음원은 멜론, 지니, 플로, 벅스 등 주요 음원 플랫폼을 통해 발매됐다."))
+_o = [dict(_l("경기시나위 음원 공개", "멜론, 지니, 벅스, 플로, 바이브에서 서비스된다."), id="o1", review={"keep": True, "section": "own", "summary": "음원은 멜론, 지니, 벅스, 플로, 바이브에서 서비스된다."}),
+      dict(_l("음원 플랫폼 5곳 연말결산 비교", "멜론, 지니, 플로, 벅스, 바이브가 연말결산을 냈다."), id="o2", review={"keep": True, "section": "own", "importance": 5, "summary": "멜론, 지니, 플로, 벅스가 냈다."})]
+R.promote_own(_o)
+assert _o[0]["review"]["keep"] is False and _o[1]["review"]["section"] == "fandom_music", _o
 print("OK")
 shutil.rmtree(tmp)

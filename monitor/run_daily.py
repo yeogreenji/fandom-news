@@ -539,6 +539,15 @@ def promote_own(items: list[dict]) -> int:
         r = it.get("review") or {}
         # 자사로 분류됐는데 제목·요약·본문 어디에도 자사 이름이 없으면 오분류(예: ‘드림에이지’를 드림어스로 착각)
         if r.get("keep") and r.get("section") == "own":
+            if _flo_listed_only(it):   # 플로가 유통처·차트 목록으로만 나옴 → 자사 아님
+                if _MUSIC_PLATFORM_TITLE_RE.search(it.get("title", "")):
+                    r["section"], r["subsection"] = "fandom_music", "music_platform"
+                    r["importance"] = min(r.get("importance", 3), 3)
+                else:
+                    r["keep"] = False
+                    r["reason"] = "플로가 음원 유통처·차트 목록으로만 언급(자사 단순 언급)"
+                log.info("플로 목록 언급뿐 → 자사에서 제외: %s", it.get("title", "")[:40])
+                continue
             whole = it.get("title", "") + " " + (r.get("summary") or "") + " " + (it.get("body") or "")[:6000]
             if not _OWN_MENTION_RE.search(whole) and any(t.lower() in whole.lower() for t in _OWN_RELATED_TERMS):
                 r["section"], r["subsection"] = "ent_content", "ent_biz"
@@ -573,9 +582,35 @@ _OWN_MENTION_RE = re.compile(
 _RANK_TITLE_RE = re.compile(r"\d+\s*위|차트|순위|뮤직100|가수브랜드|브랜드평판|계단\s*(상승|하락)|\d+주차")
 
 
+# '플로'가 다른 음원 플랫폼 이름과 나란히 나열되기만 하는 기사(유통처 목록·차트 성적) 판별
+# 기준: 이런 기사는 단순 언급이라 자사 섹션에 넣지 않는다(2026-11-18·12-02·12-21·12-22 담당자 지적).
+_OWN_STRONG_RE = re.compile(r"비마이프렌즈|서우석|비스테이지|b\.stage|bemyfriends|드림어스|플로집|dreamus", re.I)
+_FLO_RE = re.compile(r"\bFLO\b|(?<![가-힣A-Za-z])플로(?=$|[^가-힣]|[가는은의를을에와과도로만까])", re.I)
+_PLATFORM_NAMES_RE = re.compile(r"멜론|지니|벅스|바이브|스포티파이|애플\s?뮤직|유튜브\s?뮤직|아이튠즈|샤잠")
+_MUSIC_PLATFORM_TITLE_RE = re.compile(r"음원\s?플랫폼|음악\s?플랫폼|음원\s?서비스|음악\s?서비스|스트리밍|음원\s?시장|구독료|요금")
+
+
+def _flo_listed_only(it: dict) -> bool:
+    """자사 이름이 '플로'뿐이고(제목엔 없음), 나올 때마다 다른 음원 플랫폼 2곳 이상과 나란히 나열되면 True."""
+    title = it.get("title", "")
+    text = title + " " + (it.get("description") or "") + " " + (it.get("body") or "")[:6000]
+    if _OWN_STRONG_RE.search(text) or _FLO_RE.search(title):
+        return False
+    hits = list(_FLO_RE.finditer(text))
+    if not hits:
+        return False
+    def listed(m):   # 같은 문장 안에서 바로 앞뒤(14자 이내)에 다른 플랫폼 이름이 있고, 주변에 2곳 이상 나열
+        before, after = text[max(0, m.start() - 14): m.start()], text[m.end(): m.end() + 14]
+        near = (_PLATFORM_NAMES_RE.search(re.split(r"[.!?]", before)[-1])
+                or _PLATFORM_NAMES_RE.search(re.split(r"[.!?]", after)[0]))
+        return bool(near) and len(set(_PLATFORM_NAMES_RE.findall(text[max(0, m.start() - 45): m.end() + 45]))) >= 2
+    return all(listed(m) for m in hits)
+
+
 def _own_mention(it: dict) -> bool:
     text = it.get("title", "") + " " + (it.get("description") or "") + " " + (it.get("body") or "")[:4000]
-    return bool(_OWN_MENTION_RE.search(text)) and not _STOCK_TITLE_RE.search(it.get("title", ""))
+    return (bool(_OWN_MENTION_RE.search(text)) and not _STOCK_TITLE_RE.search(it.get("title", ""))
+            and not _flo_listed_only(it))
 
 
 def protect_own(items: list[dict]) -> int:
