@@ -31,7 +31,7 @@
   "repeat_suspects": 3,
   "repeat_dropped": 0,
   "same_day_dropped": 0,
-  "kept": 35
+  "kept": 29
  },
  "press_unverified": {
   "ic.newdaily.co.kr": "뉴데일리"
@@ -57,6 +57,27 @@
  },
  "items": [
   {
+   "id": "ad006c1c8457",
+   "title": "T1, 2027년 공식 멤버십 판매 개시…프리미엄 연간권 신설",
+   "url": "https://www.thepublic.kr/news/articleView.html?idxno=333354",
+   "press": "더퍼블릭",
+   "pub_date": "2026-12-28T00:00:00+09:00",
+   "date_label": "26.12.28",
+   "section": "own",
+   "subsection": "own",
+   "importance": 5,
+   "kind": "news",
+   "must_include": true,
+   "summary": "글로벌 e스포츠 구단 T1이 28일 오전 9시 ‘2027 T1 공식 멤버십’ 판매를 시작했다. **판매처인 T1 공식 멤버십 플랫폼 ‘t1.fan’은 비마이프렌즈의 팬덤 비즈니스 솔루션 ‘비스테이지’를 기반으로 운영된다.** 상품은 프리미엄 연간권과 연간권, 정기결제, 1개월권 등 4종이다. 새로 생긴 프리미엄 연간권을 사면 회원 이름과 선수단 사인이 새겨진 실물 멤버십 카드를 받는다. 연간권에는 전용 혜택이 추가됐고, 정기결제와 1개월권 혜택도 새 시즌에 맞춰 바뀐다. 프리미엄 연간권은 이달 31일까지, 연간권은 내년 1월 31일까지만 판매하며 혜택은 2028년 1월 1일까지 이용할 수 있다. T1은 올해 비마이프렌즈와 협력해 멤버십 전용 캐릭터 ‘티끌즈’를 출시하고 팝업스토어 ‘암행천문: 별을 헤다’를 운영하는 등 팬덤 사업을 넓혀 왔다.",
+   "reason": "T1 2027 공식 멤버십 판매 및 비마이프렌즈 발언",
+   "tags": [
+    "본문 미확보"
+   ],
+   "series": null,
+   "lang": "ko",
+   "cluster_size": 1
+  },
+  {
    "id": "dbc94dca4075",
    "title": "드림어스컴퍼니, 아티스트 통합 지원 ‘음악 비즈니스 360’ 체계 구축",
    "url": "http://www.beyondpost.co.kr/view.php?ud=20261228090045541946a9e4dd7f_30",
@@ -72,48 +93,6 @@
    "reason": "드림어스컴퍼니 음악 비즈니스 360 구축",
    "tags": [
     "자사 보도자료 추정"
-   ],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
-   "id": "dfab4e37d56f",
-   "title": "드림어스컴퍼니, 음원 유통 넘어 아티스트 성장 지원",
-   "url": "https://www.edaily.co.kr/News/Read?newsId=02161526645683112&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
-   "press": "이데일리",
-   "pub_date": "2026-12-28T09:31:00+09:00",
-   "date_label": "26.12.28",
-   "section": "own",
-   "subsection": "own",
-   "importance": 5,
-   "kind": "news",
-   "must_include": true,
-   "summary": "**드림어스컴퍼니가 아티스트 성장 단계에 맞춰 유통·공연·기획상품(MD)·플랫폼 사업을 통합 지원하는 ‘음악 비즈니스 360’ 체계를 구축하고 영역 확장에 나섰다.** 회사가 직접 운영하는 유통·공연·MD·플랫폼 역량에 비마이프렌즈, 메이크어스, LDC, DFSB 콜렉티브 등 그룹사 역량을 결합해 아티스트의 실무 협상 부담을 줄이는 구조다. 올해 B1A4의 15주년 콘서트 신곡 발매 및 팬 플랫폼 지원, 제로베이스원 성한빈의 솔로 데뷔 프로모션, 밴드 루시의 KSPO DOME 콘서트 공동 제작, 도경수와 크러쉬의 MD 및 음원 유통 등 10여 팀과 복수 사업 영역에서 협업했다. 음악 플랫폼 플로는 6월 ‘나의 애정도’ 기능 도입 이후 아티스트 좋아요 수가 59% 증가했고, 7월 글로벌 팬덤 플랫폼 ‘플로집’ 출시, 9월 ‘응원하기’ 서비스에 45만 명 이상이 참여했다. 지난 11월 인수한 DFSB 콜렉티브를 통해 세계 180여 개 국가·지역 유통망을 확보했다.",
-   "reason": "드림어스컴퍼니 핵심 사업 전략 발표 보도자료",
-   "tags": [
-    "자사 보도자료 추정"
-   ],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
-   "id": "2dd28a4ec4fe",
-   "title": "T1, 2027 공식 멤버십 판매 개시 및 구성",
-   "url": "https://www.bntnews.co.kr/article/view/bnt202612280159",
-   "press": "bnt뉴스",
-   "pub_date": "2026-12-28T10:04:00+09:00",
-   "date_label": "26.12.28",
-   "section": "own",
-   "subsection": "own",
-   "importance": 5,
-   "kind": "news",
-   "must_include": false,
-   "summary": "해를 특별하게 간직할 수 있도록 정성을 담아 준비했다고 전했다. **서우석 비마이프렌즈 대표는 온오프라인 어디서든 팬들이 T1과 이어지는 경험을 함께 만들어가겠다고 밝혔다.**",
-   "reason": "T1 2027 공식 멤버십 판매 및 비마이프렌즈 발언",
-   "tags": [
-    "본문 미확보"
    ],
    "series": null,
    "lang": "ko",
@@ -253,25 +232,6 @@
    "cluster_size": 1
   },
   {
-   "id": "182fae334bae",
-   "title": "[2027 유통업 전망] 소비 양극화 속 수익성 경쟁…AI로 재편되는 유통시장",
-   "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=308477",
-   "press": "파이낸셜포스트",
-   "pub_date": "2026-12-28T09:32:00+09:00",
-   "date_label": "26.12.28",
-   "section": "ent_content",
-   "subsection": "fandom_commerce",
-   "importance": 4,
-   "kind": "trend",
-   "must_include": false,
-   "summary": "내년 유통업계는 더딘 내수 회복 속에서 소비 양극화와 인공지능 확산이라는 과제를 마주하게 될 전망이다. 증권가에서는 몸집 불리기보다 고객층에 맞춘 상품 차별화, 기존 자산의 효율적 활용, AI 시대의 고객 접점 확보가 승부를 가를 것으로 본다. 편의점 업계는 자체 브랜드와 지식재산권 협업 상품으로 방문 빈도와 객단가를 끌어올리는 전략을 강화하고 있다. 온라인 유통시장에서는 AI 에이전트가 새로운 변수로 떠올라 소비자가 직접 상품을 검색하던 방식에서 AI가 추천하는 방식으로 바뀌고 있다. **유통기업의 성과는 소비층별 특성에 맞는 상품과 서비스를 내놓고 기술 투자를 실제 이익으로 연결하는 역량에서 갈릴 것으로 보인다.**",
-   "reason": "2027년 유통업 전망 및 IP 협업·AI 전략 분석",
-   "tags": [],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
    "id": "fee2bce6074a",
    "title": "카페24, 200개국 결제·배송 연계 … 해외 결제·세금·통관 한 번에",
    "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5099321",
@@ -367,25 +327,6 @@
    "cluster_size": 1
   },
   {
-   "id": "e0cf9720c1c7",
-   "title": "KT 계열사 16곳 대표 물갈이 임박, 박윤영식 '성과주의' 시험대",
-   "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=308979",
-   "press": "파이낸셜포스트",
-   "pub_date": "2026-12-28T09:14:00+09:00",
-   "date_label": "26.12.28",
-   "section": "ent_content",
-   "subsection": "ent_biz",
-   "importance": 4,
-   "kind": "news",
-   "must_include": false,
-   "summary": "박윤영 KT 대표가 본사 조직에 이어 그룹 계열사로 대대적인 수장 물갈이를 추진하고 있는 가운데 연말부터 내년 3월 정기 주총까지 임기가 끝나는 주요 계열사는 총 16곳에 달한다. 통신업계와 전자공시시스템에 따르면 KT지니뮤직 김태영 상무를 비롯해 KT클라우드, KT SAT, KT ds 등 디지털 및 인프라 자회사 네 곳의 차기 수장 윤곽이 잡혔다. 올해 1~3분기 KT지니뮤직의 연결 순이익은 106억원에서 71억원으로 줄어들었으며 본업인 음원 부문 영업이익은 28억원에서 7억원으로 급감했다. **본사 임원 규모가 크게 축소되면서 계열사 대표들의 직급이 하향 조정되거나 세대교체 폭이 예상보다 커질 수 있다는 분석이 제기된다.**",
-   "reason": "KT지니뮤직 대표 내정 및 실적 분석 포함",
-   "tags": [],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
    "id": "cc0009a0baf7",
    "title": "이병헌·손석우 BH엔터 떠나나…카카오엔터와 결별설에 “결정된 사항 없다” [공식]",
    "url": "https://www.mk.co.kr/article/12243906",
@@ -399,25 +340,6 @@
    "must_include": false,
    "summary": "**배우 이병헌과 카카오엔터테인먼트 연예 매니지먼트 자회사 BH엔터테인먼트의 결별설이 불거진 가운데, BH엔터테인먼트 측은 아직 결정된 사항이 없다고 밝혔다.** 앞서 조선비즈는 손석우 대표가 회사를 떠나기로 했으며 이병헌 역시 전속계약을 이어가지 않을 가능성이 크다고 보도했다. 2018년 카카오M은 손 대표와 이병헌 등이 보유한 BH엔터 지분 전량을 약 270억 원에 인수했으며, 창업자와 핵심 배우가 회사에 남는다는 약정 기간은 올해 말 만료되는 것으로 전해졌다. 카카오엔터의 상장 지연과 실적 압박 등이 핵심 인력 이탈설의 배경으로 거론되는 가운데, BH엔터의 영업이익은 2021년 40억 원에서 지난해 23억 원으로 감소했다. BH엔터는 지난해 카카오엔터 배우 매니지먼트 자회사 5곳 합산 매출의 약 37%를 차지해 실제 이탈 시 적지 않은 타격이 예상된다.",
    "reason": "카카오엔터 자회사 BH엔터 인력 이탈설 및 실적 이슈",
-   "tags": [],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
-   "id": "b7563b988f6c",
-   "title": "'승계자' 벗고 '창업자'로···정용진의 2027년, '경험의 제국'을 향하다",
-   "url": "https://www.smartbizn.com/news/articleView.html?idxno=163592",
-   "press": "스마트비즈",
-   "pub_date": "2026-12-28T10:18:00+09:00",
-   "date_label": "26.12.28",
-   "section": "ent_content",
-   "subsection": "ent_biz",
-   "importance": 4,
-   "kind": "news",
-   "must_include": false,
-   "summary": "정용진 신세계그룹 회장이 신년사를 통해 승계자라는 꼬리표를 떼고 창업자 정신으로 돌아가 2027년을 ‘진정한 주주 친화 기업’ 도약의 해로 만들겠다고 선언했다. **정 회장은 AI 시대를 맞아 상품 기획부터 물류와 점포 운영, 고객 맞춤형 큐레이션까지 유통업의 전 밸류체인을 AI 중심으로 완전히 재설계하겠다는 강력한 의지를 표명했다.** 또한 온라인 플랫폼이 복제할 수 없는 대체 불가능한 체류 경험을 제공하기 위해 청라 돔구장, 아만 서울, 강남 고속터미널 개발 등 3대 거점을 중심으로 수익 구조의 체질을 바꾸겠다고 밝혔다. 이를 통해 신세계그룹을 단순한 물건 판매 기업이 아닌 시간과 공간을 파는 기업으로 탈바꿈시키고, 변화를 두려워하지 않는 용기와 끝까지 책임지는 자세로 혁신을 완수하겠다는 청사진을 제시했다.",
-   "reason": "신세계그룹 정용진 회장의 신년사 속 AI 활용 및 공간 경험 비즈니스 전략",
    "tags": [],
    "series": null,
    "lang": "ko",
@@ -519,25 +441,6 @@
    "cluster_size": 1
   },
   {
-   "id": "000120f3c68c",
-   "title": "[Special] 2026 지식재산권 분야 리그테이블",
-   "url": "http://www.legaltimes.co.kr/news/articleView.html?idxno=97539",
-   "press": "리걸타임즈",
-   "pub_date": "2026-12-28T08:28:00+09:00",
-   "date_label": "26.12.28",
-   "section": "ent_content",
-   "subsection": "ent_market",
-   "importance": 4,
-   "kind": "news",
-   "must_include": false,
-   "summary": "반도체, 이차전지 등 국가핵심기술 유출 분쟁과 글로벌 특허침해 소송이 지속되는 가운데, 5G와 자율주행 관련 필수표준특허 라이선스 협상도 고도화되고 있다. **생성형 AI 학습의 공정이용 여부와 관련해 미국의 뉴욕타임스-오픈AI 소송 등 해외 AI 저작권 분쟁이 확산되면서, 미국 법원은 이용 목적과 시장 대체 효과 등에 따라 개별적으로 판단하는 경향을 보이고 있다.** 또한 게임 개발, 모바일 앱, 방송포맷 등 다양한 분야에서 성과물이나 아이디어 도용에 대한 부정경쟁방지법상 분쟁이 증가하고 있으며, 설립 26년 만의 법무법인 다래 해산 등 대형 로펌들의 변화도 이어졌다.",
-   "reason": "2026 지식재산권 분야 리그테이블 및 주요 로펌의 IP·AI 저작권 분쟁 대응 동향",
-   "tags": [],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
    "id": "143edaeb6460",
    "title": "'페이커'의 청룡장부터 디플러스 기아 사태까지…한국 e스포츠의 높아진 위상, 흔들리는 산업 기반",
    "url": "https://www.sportschosun.com/entertainment/2026-12-28/202612270100155680011713",
@@ -589,25 +492,6 @@
    "must_include": false,
    "summary": "**2026년 공연예술 시장은 연극의 대극장 외형 확장과 뮤지컬의 숨 고르기가 교차하며 체질 개선에 시동을 걸었다.** 1~3분기 연극 공연건수는 전년 동기 대비 12.78% 늘어난 2939건, 순예매수는 20.17% 증가한 262만6574매를 기록하며 ‘연극=소극장’이라는 인식이 흔들렸다. 센과 치히로의 행방불명, 라이프 오브 파이 등 인지도 높은 IP가 대극장 무대를 채웠다. 대극장 뮤지컬은 스타 캐스팅과 N차 관람객의 반복 소비를 축으로 버텨왔으나, 티켓 가격 부담과 프로모션 확대 속에서 기존 팬덤의 반복 구매만으로는 외형 방어에 한계가 드러났다. 대형 뮤지컬·내한공연 부재뿐 아니라 1000석 이상 대극장 작품이 출격한 3분기에도 뮤지컬 판매액이 줄며 부진을 겪었다. 제작비와 출연료가 치솟는 상황에서 반복되는 흥행 보증 타이틀에 기대는 방식에 대한 점검이 필요하다는 지적이 나온다. 공공 영역에서는 예술경영지원센터가 대형 뮤지컬 시범공연 및 낭독공연 지원을 신설해 창작 뮤지컬과 중소형 작품의 대형화를 뒷받침했다. 어쩌면 해피엔딩과 위대한 개츠비가 미국 시장에서 성과를 내고 토호 제작으로 현지 무대에 다시 오르는 등 한국 제작사가 주도한 작품의 해외 접점이 넓어지고 있다.",
    "reason": "2026년 공연예술 시장 연극·뮤지컬 체질 개선 결산",
-   "tags": [],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
-   "id": "9ff4c3152189",
-   "title": "씨엔티테크, 벤처스튜디오 첫 사업 성과",
-   "url": "https://www.naeil.com/news/read/613746?ref=naver",
-   "press": "내일신문",
-   "pub_date": "2026-12-28T08:32:00+09:00",
-   "date_label": "26.12.28",
-   "section": "ent_content",
-   "subsection": "live_ticket",
-   "importance": 3,
-   "kind": "news",
-   "must_include": false,
-   "summary": "**씨엔티테크가 벤처스튜디오 1호 프로젝트로 선보인 창작뮤지컬 닥터 두리틀이 놀 티켓 뮤지컬 주간 인기순위에서 예매율 7.3%로 2위를 기록했다.** 공연산업을 첫 사업으로 선택한 씨엔티테크는 투자기업인 에이뉴프로덕션과 협력해 기존 공연 제작과 운영방식에 인공지능과 디지털 기술을 접목했다. 인공지능 영상과 대형 발광다이오드, 홀로그램, 실시간 영상 구현 기술을 배우의 연기와 결합해 무대장치의 제작과 운송 부담을 줄였다. 확보한 공연 지식재산권과 디지털 무대 자산을 바탕으로 해외 공동제작과 공연 라이선스 사업으로 확장하는 방안도 검토하고 있다.",
-   "reason": "공연 IP와 AI를 결합한 벤처스튜디오 성과",
    "tags": [],
    "series": null,
    "lang": "ko",
@@ -2351,6 +2235,60 @@
    "section": "ent_content",
    "stage": "선별",
    "reason": "게재 상한 35건 (중요도 3)"
+  },
+  {
+   "title": "드림어스컴퍼니, 음원 유통 넘어 아티스트 성장 지원",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=02161526645683112&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "press": "이데일리",
+   "pub_date": "2026-12-28T09:31:00+09:00",
+   "section": "own",
+   "stage": "담당자",
+   "reason": "같은 사안 중복"
+  },
+  {
+   "title": "[2027 유통업 전망] 소비 양극화 속 수익성 경쟁…AI로 재편되는 유통시장",
+   "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=308477",
+   "press": "파이낸셜포스트",
+   "pub_date": "2026-12-28T09:32:00+09:00",
+   "section": "ent_content",
+   "stage": "담당자",
+   "reason": "팬덤·엔터 관련성 낮음"
+  },
+  {
+   "title": "KT 계열사 16곳 대표 물갈이 임박, 박윤영식 '성과주의' 시험대",
+   "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=308979",
+   "press": "파이낸셜포스트",
+   "pub_date": "2026-12-28T09:14:00+09:00",
+   "section": "ent_content",
+   "stage": "담당자",
+   "reason": "같은 사안 중복"
+  },
+  {
+   "title": "'승계자' 벗고 '창업자'로···정용진의 2027년, '경험의 제국'을 향하다",
+   "url": "https://www.smartbizn.com/news/articleView.html?idxno=163592",
+   "press": "스마트비즈",
+   "pub_date": "2026-12-28T10:18:00+09:00",
+   "section": "ent_content",
+   "stage": "담당자",
+   "reason": "팬덤·엔터 관련성 낮음"
+  },
+  {
+   "title": "[Special] 2026 지식재산권 분야 리그테이블",
+   "url": "http://www.legaltimes.co.kr/news/articleView.html?idxno=97539",
+   "press": "리걸타임즈",
+   "pub_date": "2026-12-28T08:28:00+09:00",
+   "section": "ent_content",
+   "stage": "담당자",
+   "reason": "팬덤·엔터 관련성 낮음"
+  },
+  {
+   "title": "씨엔티테크, 벤처스튜디오 첫 사업 성과",
+   "url": "https://www.naeil.com/news/read/613746?ref=naver",
+   "press": "내일신문",
+   "pub_date": "2026-12-28T08:32:00+09:00",
+   "section": "ent_content",
+   "stage": "담당자",
+   "reason": "팬덤·엔터 관련성 낮음"
   }
  ],
  "removed": []
