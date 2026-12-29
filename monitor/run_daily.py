@@ -142,11 +142,15 @@ def drop_repeats(records: list[dict], day: str, days: int = 4) -> dict[str, str]
         return {}
     txt = lambda r: r["title"] + " " + (r.get("summary") or "")[:400]
     toks = [topic_tokens(txt(x)) for x in records + recent]
-    df = collections.Counter(w for t in toks for w in t)
+    # 드문 단어 판정은 '최근 게재분 + 지금 보는 기사 1건'만으로 한다. 오늘 후보까지 세면 같은 보도자료가
+    # 여러 매체로 한꺼번에 들어올 때 그 단어들이 '흔한 단어'가 되어 하나도 걸러지지 않는다(12.29 T1 멤버십 4건)
+    base = collections.Counter(w for t in toks[len(records):] for w in t)
+    df_all = collections.Counter(w for t in toks for w in t)   # 자사 외 기사는 기존 방식(새 분석 기사까지 빼지 않도록)
     lim = max(3, int(len(toks) * 0.03))
     urls = {x["url"]: x["title"] for x in recent}
     out = {}
     for i, r in enumerate(records):
+        df = base + collections.Counter(toks[i]) if r.get("section") == "own" else df_all
         if r["url"] in urls:
             out[r["id"]] = urls[r["url"]]
             continue
@@ -173,7 +177,13 @@ def drop_repeats(records: list[dict], day: str, days: int = 4) -> dict[str, str]
                              and w not in _OWN_GENERIC and df[w] <= 3}
                     # 같은 이름이 새 기사 '제목'에도 있어야 재게재로 본다. 제목 주체가 다른 쪽 보도자료
                     # (예: 아뮤즈 측 “신원호 비스테이지 오픈” 다음 날 비마이프렌즈 측 “비마이프렌즈∙아뮤즈 첫 협업”)는 싣는다
-                    if names & topic_tokens(r["title"]):
+                    # 제목이 3단어 이상(고유한 단어 포함) 겹치거나, 기존 제목에 작은따옴표로 묶인 사업·행사명(6자 이상)이
+                    # 새 기사에 그대로 나와도 같은 보도자료로 본다(12.28 ‘음악 비즈니스 360’ → 12.29 재탕)
+                    common = topic_tokens(p["title"]) & topic_tokens(r["title"])
+                    uniq = {w for w in common if w not in _OWN_GENERIC and not w.isdigit()}
+                    quoted = [q for q in re.findall(r"[‘']([^‘’']{6,30})[’']", p["title"])
+                              if topic_tokens(q) - {"응원하기", "플로", "비스테이지"}]
+                    if names & topic_tokens(r["title"]) or (len(common) >= 3 and uniq) or any(q in txt(r) for q in quoted):
                         out[r["id"]] = p["title"]
                         break
     return out
@@ -1249,6 +1259,11 @@ def main(argv=None):
     new = [r for r in new if r["url"] not in low_urls]
     # soft_cap(기본 켬): 게재 건수 상한 없음. 기준(중요도·관련성)을 통과한 기사는 모두 싣는다
     slots = len(new) if cfg.get("soft_cap", True) else max(0, cap - len(prev["items"]))
+    # 저작권 단체·실연자 단체의 AI 음악 기준·조사 기사는 고객사 요청 사항이라 상한에 밀려 빠지지 않게 한다
+    # (12.29 함저협 AI 음악 등록 기준이 상한 35건에 밀려 빠진 사례)
+    for r in new:
+        if re.search(r"음저협|함저협|음실련|음악저작권협회|음악저작인협회|실연자|저작권료", r["title"]) and "AI" in r["title"]:
+            r["must_include"] = True
     new.sort(key=lambda r: (-r["importance"], 0 if r.get("must_include") else 1,
                             0 if r["section"] == "own" else 1, r["pub_date"]))
     # 섹션별 하루 한도(AI & Tech 등)는 같은 날 앞선 실행분까지 합산해서 적용한다
