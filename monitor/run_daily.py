@@ -94,6 +94,28 @@ def _day_files(before: str | None = None) -> list:
     return [p for p in fs if before is None or p.stem < before]
 
 
+def prefer_major_own(records: list[dict], drop_ids: dict[str, str]) -> dict[str, str]:
+    """같은 사안의 자사 기사가 여러 매체에 있으면 주요 매체(PRESS_PRIORITY) 기사를 남긴다.
+    AI 중복 점검이 작은 매체를 남기고 주요 매체를 뺀 경우 둘을 맞바꾼다."""
+    from .press import PRESS_PRIORITY
+    rank = lambda r: PRESS_PRIORITY.index(r["press"]) if r.get("press") in PRESS_PRIORITY else 99
+    norm = lambda t: re.sub(r"[^0-9A-Za-z가-힣]", "", t)
+    out = dict(drop_ids)
+    own = [r for r in records if r.get("section") == "own"]
+    for k in [r for r in own if r["id"] not in drop_ids]:
+        t = norm(k["title"])
+        same = [r for r in own if r["id"] in drop_ids and len(norm(drop_ids[r["id"]])) >= 8
+                and (t.startswith(norm(drop_ids[r["id"]])) or norm(drop_ids[r["id"]]).startswith(t))]
+        best = min(same, key=rank, default=None)
+        if best and rank(best) < rank(k):
+            del out[best["id"]]
+            for r in same:
+                if r is not best:
+                    out[r["id"]] = best["title"]
+            out[k["id"]] = best["title"]
+    return out
+
+
 def drop_same_day(records: list[dict], need: int = 11) -> dict[str, str]:
     """AI 중복 점검이 놓친 '같은 날 같은 보도자료' 기사를 코드로 묶어 1건만 남긴다(자사 제외).
     제목·요약에서 드문 단어를 need개 이상 공유하면 같은 사안으로 보고, 묶음 안에서
@@ -1215,7 +1237,7 @@ def main(argv=None):
         except Exception as e:
             log.error("중복 점검 실패(건너뜀): %s", e)
             drops = []
-        drop_ids = {d["id"]: d["same_as"] for d in drops}
+        drop_ids = prefer_major_own(records, {d["id"]: d["same_as"] for d in drops})
         for r in records:
             if r["id"] in drop_ids:
                 excluded.append({**{k: r[k] for k in ("title", "url", "press", "pub_date", "section")},

@@ -11,4 +11,11 @@ out = drop_repeats(again + fresh, "2026-12-29")
 missed = [r["title"] for r in again if r["id"] not in out]
 assert not missed, missed
 assert not [r for r in fresh if r["id"] in out]
+
+from monitor.run_daily import prefer_major_own
+R = lambda i, p, t: {"id": i, "press": p, "title": t, "section": "own"}
+recs = [R("a", "비욘드포스트", "비마이프렌즈 비스테이지, 185개 개설"), R("b", "아시아경제", "비스테이지, 올해 가입 127만건"),
+        R("c", "뉴스컬처", "비스테이지 어워즈 특별상"), R("d", "이데일리", "드림어스컴퍼니, 신규 투자")]
+o = prefer_major_own(recs, {"b": recs[0]["title"], "c": recs[0]["title"]})
+assert set(o) == {"a", "c"}, o
 print("OK")

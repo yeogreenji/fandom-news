@@ -57,32 +57,11 @@
  },
  "items": [
   {
-   "id": "ad006c1c8457",
-   "title": "T1, 2027년 공식 멤버십 판매 개시…프리미엄 연간권 신설",
-   "url": "https://www.thepublic.kr/news/articleView.html?idxno=333354",
-   "press": "더퍼블릭",
-   "pub_date": "2026-12-28T00:00:00+09:00",
-   "date_label": "26.12.28",
-   "section": "own",
-   "subsection": "own",
-   "importance": 5,
-   "kind": "news",
-   "must_include": true,
-   "summary": "글로벌 e스포츠 구단 T1이 28일 오전 9시 ‘2027 T1 공식 멤버십’ 판매를 시작했다. **판매처인 T1 공식 멤버십 플랫폼 ‘t1.fan’은 비마이프렌즈의 팬덤 비즈니스 솔루션 ‘비스테이지’를 기반으로 운영된다.** 상품은 프리미엄 연간권과 연간권, 정기결제, 1개월권 등 4종이다. 새로 생긴 프리미엄 연간권을 사면 회원 이름과 선수단 사인이 새겨진 실물 멤버십 카드를 받는다. 연간권에는 전용 혜택이 추가됐고, 정기결제와 1개월권 혜택도 새 시즌에 맞춰 바뀐다. 프리미엄 연간권은 이달 31일까지, 연간권은 내년 1월 31일까지만 판매하며 혜택은 2028년 1월 1일까지 이용할 수 있다. T1은 올해 비마이프렌즈와 협력해 멤버십 전용 캐릭터 ‘티끌즈’를 출시하고 팝업스토어 ‘암행천문: 별을 헤다’를 운영하는 등 팬덤 사업을 넓혀 왔다.",
-   "reason": "T1 2027 공식 멤버십 판매 및 비마이프렌즈 발언",
-   "tags": [
-    "본문 미확보"
-   ],
-   "series": null,
-   "lang": "ko",
-   "cluster_size": 1
-  },
-  {
-   "id": "dbc94dca4075",
-   "title": "드림어스컴퍼니, 아티스트 통합 지원 ‘음악 비즈니스 360’ 체계 구축",
-   "url": "http://www.beyondpost.co.kr/view.php?ud=20261228090045541946a9e4dd7f_30",
-   "press": "비욘드포스트",
-   "pub_date": "2026-12-28T09:04:00+09:00",
+   "id": "e0274b35fe09",
+   "title": "드림어스컴퍼니, 음원 유통 넘어 아티스트 성장 지원",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=02161526645683112&mediaCodeNo=257",
+   "press": "이데일리",
+   "pub_date": "2026-12-28T09:23:00+09:00",
    "date_label": "26.12.28",
    "section": "own",
    "subsection": "own",
@@ -93,6 +72,27 @@
    "reason": "드림어스컴퍼니 음악 비즈니스 360 구축",
    "tags": [
     "자사 보도자료 추정"
+   ],
+   "series": null,
+   "lang": "ko",
+   "cluster_size": 1
+  },
+  {
+   "id": "a8cd8976edc4",
+   "title": "T1, ‘2027 공식 멤버십’ 비스테이지(t1.fan)서 오픈···이름·선수단 사인 각인 실물 카드 담은 ‘프리미엄 연간권’ 신설",
+   "url": "https://sports.khan.co.kr/article/202612282324003",
+   "press": "스포츠경향",
+   "pub_date": "2026-12-28T23:24:00+09:00",
+   "date_label": "26.12.28",
+   "section": "own",
+   "subsection": "own",
+   "importance": 5,
+   "kind": "news",
+   "must_include": true,
+   "summary": "글로벌 e스포츠 구단 T1이 28일 오전 9시 ‘2027 T1 공식 멤버십’ 판매를 시작했다. **판매처인 T1 공식 멤버십 플랫폼 ‘t1.fan’은 비마이프렌즈의 팬덤 비즈니스 솔루션 ‘비스테이지’를 기반으로 운영된다.** 상품은 프리미엄 연간권과 연간권, 정기결제, 1개월권 등 4종이다. 새로 생긴 프리미엄 연간권을 사면 회원 이름과 선수단 사인이 새겨진 실물 멤버십 카드를 받는다. 연간권에는 전용 혜택이 추가됐고, 정기결제와 1개월권 혜택도 새 시즌에 맞춰 바뀐다. 프리미엄 연간권은 이달 31일까지, 연간권은 내년 1월 31일까지만 판매하며 혜택은 2028년 1월 1일까지 이용할 수 있다. T1은 올해 비마이프렌즈와 협력해 멤버십 전용 캐릭터 ‘티끌즈’를 출시하고 팝업스토어 ‘암행천문: 별을 헤다’를 운영하는 등 팬덤 사업을 넓혀 왔다. 비마이프렌즈 서우석 대표는 T1과의 협업이 캐릭터와 팝업, 커머스로 이어지며 e스포츠 팬덤이 IP 비즈니스로 확장되는 과정을 보여줬다고 말했다.",
+   "reason": "T1 2027 공식 멤버십 판매 및 비마이프렌즈 발언",
+   "tags": [
+    "본문 미확보"
    ],
    "series": null,
    "lang": "ko",
@@ -2237,15 +2237,6 @@
    "reason": "게재 상한 35건 (중요도 3)"
   },
   {
-   "title": "드림어스컴퍼니, 음원 유통 넘어 아티스트 성장 지원",
-   "url": "https://www.edaily.co.kr/News/Read?newsId=02161526645683112&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
-   "press": "이데일리",
-   "pub_date": "2026-12-28T09:31:00+09:00",
-   "section": "own",
-   "stage": "담당자",
-   "reason": "같은 사안 중복"
-  },
-  {
    "title": "[2027 유통업 전망] 소비 양극화 속 수익성 경쟁…AI로 재편되는 유통시장",
    "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=308477",
    "press": "파이낸셜포스트",
@@ -2289,6 +2280,24 @@
    "section": "ent_content",
    "stage": "담당자",
    "reason": "팬덤·엔터 관련성 낮음"
+  },
+  {
+   "title": "드림어스컴퍼니, 아티스트 통합 지원 ‘음악 비즈니스 360’ 체계 구축",
+   "url": "http://www.beyondpost.co.kr/view.php?ud=20261228090045541946a9e4dd7f_30",
+   "press": "비욘드포스트",
+   "pub_date": "2026-12-28T09:04:00+09:00",
+   "section": "own",
+   "stage": "담당자",
+   "reason": "같은 사안의 주요 매체 기사로 교체"
+  },
+  {
+   "title": "T1, 2027년 공식 멤버십 판매 개시…프리미엄 연간권 신설",
+   "url": "https://www.thepublic.kr/news/articleView.html?idxno=333354",
+   "press": "더퍼블릭",
+   "pub_date": "2026-12-28T00:00:00+09:00",
+   "section": "own",
+   "stage": "담당자",
+   "reason": "같은 사안의 주요 매체 기사로 교체"
   }
  ],
  "removed": []
