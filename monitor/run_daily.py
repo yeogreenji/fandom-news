@@ -172,13 +172,19 @@ def drop_repeats(records: list[dict], day: str, days: int = 4) -> dict[str, str]
     urls = {x["url"]: x["title"] for x in recent}
     out = {}
     for i, r in enumerate(records):
-        df = base + collections.Counter(toks[i]) if r.get("section") == "own" else df_all
+        own = r.get("section") == "own"
+        df_self = base + collections.Counter(toks[i])
+        df = df_self if own else df_all
         if r["url"] in urls:
             out[r["id"]] = urls[r["url"]]
             continue
         need = 8 if r.get("section") == "own" else 13
         for j, p in enumerate(recent):
-            if len({w for w in toks[i] & toks[len(records) + j] if df[w] <= lim}) >= need:
+            # 자사 외 기사도 하루 이틀 사이에 다시 들어온 보도자료는 자사와 같은 방식으로 센다
+            # (12.30 엠넷플러스 5000만·음실련 조사 재탕). 며칠 지난 새 분석 기사는 기존 방식 유지
+            near = not own and abs((datetime.fromisoformat(r["pub_date"][:10])
+                                    - datetime.fromisoformat(p["pub_date"][:10])).days) <= 1
+            if len({w for w in toks[i] & toks[len(records) + j] if (df_self if near else df)[w] <= lim}) >= need:
                 # 자사는 같은 형식의 보도자료(예: 플로 응원권 이벤트)가 아티스트만 바꿔 반복되므로
                 # 제목의 고유명사(아티스트·고객사·행사명)가 하나도 안 겹치면 다른 사안으로 본다
                 if r.get("section") == "own" and p.get("section") == "own":

@@ -17,7 +17,7 @@ DOMAIN_PRESS = {
     "edaily.co.kr": "이데일리", "hankyung.com": "한국경제", "mk.co.kr": "매일경제",
     "mt.co.kr": "머니투데이", "chosun.com": "조선일보", "biz.chosun.com": "조선비즈",
     "it.chosun.com": "IT조선", "sports.chosun.com": "스포츠조선", "joongang.co.kr": "중앙일보",
-    "donga.com": "동아일보", "asiae.co.kr": "아시아경제", "view.asiae.co.kr": "아시아경제",
+    "tvdaily.co.kr": "티브이데일리", "donga.com": "동아일보", "asiae.co.kr": "아시아경제", "view.asiae.co.kr": "아시아경제",
     "heraldcorp.com": "헤럴드경제", "biz.heraldcorp.com": "헤럴드경제", "sedaily.com": "서울경제",
     "fnnews.com": "파이낸셜뉴스", "zdnet.co.kr": "지디넷코리아", "etnews.com": "전자신문",
     "dt.co.kr": "디지털타임스", "inews24.com": "아이뉴스24", "bloter.net": "블로터",
